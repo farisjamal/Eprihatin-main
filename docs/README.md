@@ -1,20 +1,22 @@
-# Dokumentasi e-Prihatin
+# e-Prihatin Documentation
 
-Dokumentasi ini menerangkan skop prototaip, aliran penderma dan hala tuju reka bentuk. Jika dokumen lama bercanggah dengan kod semasa, kod dan README pada branch `main` menjadi rujukan untuk tingkah laku yang telah dilaksanakan.
+This documentation describes the prototype scope, donor journeys, and design direction. If an older design document conflicts with the current implementation, the code and root README on the `main` branch define the implemented behaviour.
 
-## Reka bentuk
+All explanatory documentation is written in English. Malay phrases retained inside quotation marks or code formatting are exact labels from the product interface and remain unchanged so that the specifications map accurately to the application.
 
-- [Spesifikasi sistem e-Prihatin](design/sistem-eprihatin-design.md) — skop skrin, peranan dan komponen asal.
-- [Aliran penderma](design/donor-flow-addendum.md) — tambahan untuk sumbangan, pembayaran dan semakan rekod.
-- [Eksplorasi warna dan liquid glass](design/color-rebrand-liquid-glass-1.md) — catatan eksplorasi visual terdahulu.
-- [Spesifikasi Earthon hybrid](superpowers/specs/2026-07-19-earthon-hybrid-redesign.md) — arahan reka bentuk yang membentuk UI semasa.
+## Design documents
 
-## Rujukan operasi
+- [e-Prihatin system specification](design/sistem-eprihatin-design.md) — original screen, role, and component scope.
+- [Donor journey addendum](design/donor-flow-addendum.md) — additional requirements for donations, payments, and record verification.
+- [Colour and liquid-glass exploration](design/color-rebrand-liquid-glass-1.md) — notes from an earlier visual exploration.
+- [Earthon hybrid specification](superpowers/specs/2026-07-19-earthon-hybrid-redesign.md) — the design direction that shaped the current interface.
 
-- [README projek](../README.md) — pemasangan, akses demo, struktur dan batas prototaip.
-- [Dasar keselamatan](../SECURITY.md) — cara melaporkan isu tanpa mendedahkan maklumat sensitif.
-- [Atribusi](../ATTRIBUTIONS.md) — sumber komponen dan aset pihak ketiga.
+## Operational references
 
-## Keadaan pelaksanaan
+- [Project README](../README.md) — installation, demo access, structure, and prototype limitations.
+- [Security policy](../SECURITY.md) — how to report an issue without exposing sensitive information.
+- [Attribution](../ATTRIBUTIONS.md) — sources for third-party components and assets.
 
-Kod semasa menyediakan demonstrasi UI berasaskan data sintetik. Dokumen reka bentuk mungkin menyebut fungsi produksi yang masih berupa sasaran, termasuk backend, autentikasi sebenar, payment gateway, penjanaan PDF dan integrasi pangkalan data.
+## Implementation status
+
+The current code provides a UI demonstration backed by synthetic data. Design documents may mention production capabilities that remain future targets, including a backend, real authentication, a payment gateway, PDF generation, and database integration.

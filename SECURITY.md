@@ -1,22 +1,22 @@
-# Dasar Keselamatan
+# Security Policy
 
-## Skop
+## Scope
 
-Repositori ini ialah prototaip front-end dan belum sesuai memproses data peribadi, credentials produksi atau transaksi kewangan sebenar.
+This repository contains a front-end prototype and is not suitable for processing personal data, production credentials, or real financial transactions.
 
-## Melaporkan kerentanan
+## Reporting a vulnerability
 
-Jangan dedahkan token, data peribadi atau langkah eksploitasi melalui issue awam. Gunakan fungsi **Report a vulnerability** pada tab Security repositori. Jika fungsi itu tidak tersedia, hubungi pemilik melalui profil GitHub dan minta saluran peribadi sebelum menghantar butiran.
+Do not disclose tokens, personal data, or exploitation steps in a public issue. Use **Report a vulnerability** on the repository's Security tab. If that option is unavailable, contact the owner through their GitHub profile and request a private channel before sharing details.
 
-Sertakan komponen terjejas, langkah pembiakan minimum, kesan yang dijangka dan cadangan pembaikan jika ada.
+Include the affected component, minimal reproduction steps, expected impact, and a suggested remediation when available.
 
-## Pengendalian rahsia
+## Secret handling
 
-- Simpan nilai setempat dalam fail `.env` yang diabaikan Git.
-- Commit hanya nama pemboleh ubah dan nilai placeholder dalam `.env.example` jika konfigurasi persekitaran diperkenalkan.
-- Putar atau batalkan sebarang credential yang pernah masuk commit, walaupun commit tersebut telah dipadam.
-- Jalankan `npm run check:repo` sebelum push.
+- Store local values in `.env` files ignored by Git.
+- If environment configuration is introduced, commit only variable names and placeholder values in `.env.example`.
+- Rotate or revoke any credential that has appeared in a commit, even if the commit is later removed.
+- Run `npm run check:repo` before every push.
 
-## Keperluan sebelum produksi
+## Requirements before production
 
-Pelaksanaan produksi memerlukan autentikasi dan authorization pada pelayan, pengurusan sesi selamat, validasi input, perlindungan CSRF, rate limiting, audit log, encryption yang sesuai, dasar retensi data dan semakan keselamatan integrasi pembayaran.
+A production implementation requires server-side authentication and authorization, secure session management, input validation, CSRF protection, rate limiting, audit logging, appropriate encryption, a data-retention policy, and a security review of the payment integration.

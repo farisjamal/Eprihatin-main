@@ -1,32 +1,32 @@
 
 # e-Prihatin
 
-Prototaip antara muka web untuk pengurusan sumbangan kebajikan UTHM. Projek ini menyatukan aliran penderma, katalog tabung kebajikan, potongan gaji dan papan pemuka berasaskan peranan dalam satu aplikasi React.
+An interface prototype for managing UTHM welfare donations. The project brings together donor journeys, welfare fund catalogues, salary deductions, and role-based dashboards in a single React application.
 
-> **Status projek:** prototaip front-end. Semua rekod ialah data sintetik. Autentikasi, pembayaran, penghantaran borang, muat turun dokumen dan kawalan akses pelayan belum disambungkan kepada backend produksi.
+> **Project status:** front-end prototype. All records contain synthetic data. Authentication, payments, form submissions, document downloads, and server-side access control are not connected to a production backend.
 
-## Fungsi utama
+## Key features
 
-- Katalog tabung kebajikan mengikut PTj.
-- Aliran sumbangan, simulasi pembayaran, resit dan sejarah sumbangan.
-- Permohonan serta kelulusan potongan gaji.
-- Papan pemuka khusus untuk PHEP, Pusat Islam, Wakaf & Endowmen, Yayasan, Pusat Kesihatan, Fakulti, Bendahari dan TNC HEPA.
-- Laporan, statistik, cetakan dan pengurusan pengguna dalam bentuk demonstrasi UI.
-- Reka bentuk responsif dengan animasi yang menghormati tetapan `prefers-reduced-motion`.
+- Welfare fund catalogues grouped by PTj.
+- Donation journeys, payment simulation, receipts, and donation history.
+- Salary deduction applications and approval workflows.
+- Dedicated dashboards for PHEP, Pusat Islam, Wakaf & Endowmen, Yayasan, Pusat Kesihatan, Faculties, the Bursar's Office, and TNC HEPA.
+- UI demonstrations for reporting, statistics, printing, and user management.
+- Responsive design with animations that respect `prefers-reduced-motion`.
 
-## Teknologi
+## Technology
 
-| Bahagian | Teknologi |
+| Area | Technology |
 | --- | --- |
 | UI | React 18, TypeScript |
 | Routing | React Router 7 |
-| Styling | Tailwind CSS 4, CSS tersuai |
-| Carta | Recharts |
+| Styling | Tailwind CSS 4, custom CSS |
+| Charts | Recharts |
 | Build | Vite 6 |
 
-## Menjalankan projek
+## Run the project
 
-Keperluan: Node.js 20 atau lebih baharu dan npm.
+Requirements: Node.js 20 or newer and npm.
 
 ```bash
 git clone https://github.com/farisjamal/Eprihatin-main.git
@@ -35,66 +35,66 @@ npm ci
 npm run dev
 ```
 
-Buka alamat yang dipaparkan oleh Vite, lazimnya `http://localhost:5173`.
+Open the address shown by Vite, typically `http://localhost:5173`.
 
-Untuk menghasilkan build produksi:
+To create a production build:
 
 ```bash
 npm run build
 ```
 
-## Akses demo
+## Demo access
 
-Halaman `/login` menyediakan pemilih akaun demo untuk setiap peranan. Pilih akaun yang dikehendaki atau gunakan e-mel demo yang dipaparkan pada halaman tersebut. Kata laluan demo ialah `demo`.
+The `/login` page provides a demo-account selector for every role. Select the required account or use the demo email address shown on the page. The demo password is `demo`.
 
-| Peranan | Skop demonstrasi |
+| Role | Demonstrated scope |
 | --- | --- |
-| PHEP | Modul standard, pengurusan pengguna dan tetapan |
-| PTj | Produk, sumbangan, laporan dan cetakan mengikut PTj |
-| Wakaf | Modul standard serta pengurusan pembayaran |
-| Bendahari | Permohonan dan kelulusan potongan gaji |
-| TNC HEPA | Papan pemuka, laporan dan statistik tontonan sahaja |
+| PHEP | Standard modules, user management, and system settings |
+| PTj | PTj-specific products, donations, reports, and printing |
+| Wakaf | Standard modules and payment management |
+| Bursar's Office | Salary deduction applications and approvals |
+| TNC HEPA | Read-only dashboards, reports, and statistics |
 
-Akses ini hanya simulasi pada sisi pelayar menggunakan `sessionStorage`. Ia bukan mekanisme keselamatan dan tidak boleh digunakan untuk data sebenar.
+This access is a browser-side simulation using `sessionStorage`. It is not a security mechanism and must not be used with real data.
 
-## Struktur repositori
+## Repository structure
 
 ```text
 .
-├── docs/                 # Indeks, spesifikasi dan keputusan reka bentuk
-├── guidelines/           # Garis panduan asal projek
-├── public/               # Aset statik
-├── scripts/              # Pemeriksaan keselamatan repositori
+├── docs/                 # Documentation index and design specifications
+├── guidelines/           # Original project guidelines
+├── public/               # Static assets
+├── scripts/              # Repository safety checks
 ├── src/
 │   ├── app/
-│   │   ├── components/   # Layout dan komponen dikongsi
-│   │   ├── context/      # Keadaan autentikasi demo
-│   │   ├── data/         # Data sintetik
-│   │   └── pages/        # Halaman awam dan pentadbir
-│   └── styles/           # Gaya global dan tema
-├── SECURITY.md           # Dasar pelaporan keselamatan
+│   │   ├── components/   # Layouts and shared components
+│   │   ├── context/      # Demo authentication state
+│   │   ├── data/         # Synthetic data
+│   │   └── pages/        # Public and administrative pages
+│   └── styles/           # Global styles and theme
+├── SECURITY.md           # Security reporting policy
 └── package.json
 ```
 
-Dokumentasi terperinci boleh dicapai melalui [indeks dokumentasi](docs/README.md).
+Detailed material is available through the [documentation index](docs/README.md).
 
-## Keselamatan dan privasi
+## Security and privacy
 
-- Jangan commit fail `.env`, kunci peribadi, sijil, credentials atau token.
-- `npm run check:repo` menyemak fail yang dilarang dan corak rahsia berkeyakinan tinggi.
-- Semua identiti, nombor pekerja, nombor pengenalan, telefon dan e-mel dalam data demo menggunakan nilai sintetik.
-- Sebelum digunakan dalam produksi, bina autentikasi serta authorization pada pelayan, validasi input, penyimpanan terenkripsi, audit log dan integrasi payment gateway yang sah.
+- Never commit `.env` files, private keys, certificates, credentials, or tokens.
+- `npm run check:repo` checks for forbidden files and high-confidence secret patterns.
+- All identities, employee numbers, identification numbers, telephone numbers, and email addresses in demo data use synthetic values.
+- Before production use, implement server-side authentication and authorization, input validation, encrypted storage, audit logging, and an approved payment-gateway integration.
 
-Lihat [SECURITY.md](SECURITY.md) untuk melaporkan isu keselamatan.
+See [SECURITY.md](SECURITY.md) to report a security issue.
 
-## Pemeriksaan kualiti
+## Quality checks
 
 ```bash
 npm run check
 ```
 
-Arahan ini menjalankan pemeriksaan repositori dan build produksi. GitHub Actions menjalankan pemeriksaan yang sama untuk setiap push dan pull request.
+This command runs the repository safety check and the production build. GitHub Actions runs the same checks for every push and pull request.
 
-## Atribusi
+## Attribution
 
-Komponen dan aset pihak ketiga diterangkan dalam [ATTRIBUTIONS.md](ATTRIBUTIONS.md). Repositori ini tidak menyediakan lesen sumber terbuka; kebenaran diperlukan sebelum menyalin atau mengedar semula kod di luar tujuan projek.
+Third-party components and assets are described in [ATTRIBUTIONS.md](ATTRIBUTIONS.md). This repository does not provide an open-source licence; permission is required before copying or redistributing the code outside the project.
