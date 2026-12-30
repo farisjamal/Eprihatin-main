@@ -24,7 +24,7 @@ export default function Resit() {
     new Intl.NumberFormat("ms-MY", { style: "currency", currency: "MYR" }).format(Number(n));
 
   return (
-    <div className="max-w-3xl mx-auto px-6 py-10">
+    <div className="max-w-3xl mx-auto px-5 md:px-6 py-10">
       {/* Success Header */}
       <div className="text-center mb-8">
         <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4" style={{ background: "rgba(22,163,74,0.10)", border: "1px solid rgba(22,163,74,0.2)" }}>
@@ -37,19 +37,19 @@ export default function Resit() {
       {/* Receipt Card */}
       <div className="overflow-hidden mb-6 glass-panel">
         <div className="px-6 py-4" style={{ background: "#0A2FA6" }}>
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="text-white font-bold text-lg">RESIT RASMI</p>
-              <p className="text-white/70 text-xs">Sistem e-Prihatin UTHM</p>
+              <p className="text-white/70 text-xs">Sistem i-Share UTHM</p>
             </div>
-            <div className="text-right">
+            <div className="sm:text-right">
               <p className="text-[#F9A825] font-mono font-bold">{noRujukan}</p>
               <p className="text-white/70 text-xs">No. Rujukan</p>
             </div>
           </div>
         </div>
         <div className="p-6">
-          <div className="grid grid-cols-2 gap-x-8 gap-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
             {[
               { label: "Tarikh & Masa", value: tarikh },
               { label: "Nama Penyumbang", value: nama },
@@ -88,8 +88,8 @@ export default function Resit() {
             <p className="text-xs text-[#64748B]">Dijana secara automatik — Sah untuk tujuan potongan cukai</p>
           </div>
         </div>
-        <div className="p-6">
-          <div className="rounded-lg p-6" style={{ border: "1px solid #E2E8F0", background: "#F8F9FB" }}>
+        <div className="p-4 md:p-6">
+          <div className="rounded-lg p-4 md:p-6" style={{ border: "1px solid #E2E8F0", background: "#F8F9FB" }}>
             <div className="text-center mb-6 pb-4" style={{ borderBottom: "1px solid #E2E8F0" }}>
               <p className="font-bold text-[#0F172A]">UNIVERSITI TUN HUSSEIN ONN MALAYSIA (UTHM)</p>
               <p className="text-xs text-[#64748B]">86400 Parit Raja, Batu Pahat, Johor</p>

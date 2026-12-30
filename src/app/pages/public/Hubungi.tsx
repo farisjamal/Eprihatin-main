@@ -31,11 +31,11 @@ export default function Hubungi() {
 
   return (
     <div style={{ background: "var(--background)" }}>
-      <section className="max-w-7xl mx-auto px-6 pt-16 pb-28">
+      <section className="max-w-7xl mx-auto px-5 md:px-6 pt-16 pb-28">
         <div className="grid lg:grid-cols-2 gap-14 lg:gap-20 items-start">
           {/* Left — headline + info */}
           <Reveal>
-            <h1 className="font-display font-semibold tracking-tight text-[44px] md:text-[60px] leading-[1.02] text-[#17171A]">
+            <h1 className="font-display font-semibold tracking-tight text-[34px] md:text-[60px] leading-[1.02] text-[#17171A]">
               Mari Bina
               <br />
               Masa Depan
@@ -43,7 +43,7 @@ export default function Hubungi() {
               Yang Prihatin
             </h1>
             <p className="text-[#6B6A66] leading-relaxed mt-7 max-w-md">
-              Kami sedia menjawab pertanyaan anda tentang sumbangan, tabung kebajikan dan potongan gaji. Hubungi pasukan e-Prihatin dan mulakan perjalanan memberi anda.
+              Kami sedia menjawab pertanyaan anda tentang sumbangan, tabung kebajikan dan potongan gaji. Hubungi pasukan i-Share dan mulakan perjalanan memberi anda.
             </p>
 
             <div className="mt-14 space-y-8">
@@ -58,7 +58,7 @@ export default function Hubungi() {
 
           {/* Right — form card */}
           <Reveal delay={120}>
-            <div className="rounded-[28px] p-7 md:p-10" style={{ background: "var(--surface)", border: "1px solid var(--paper-line)" }}>
+            <div className="rounded-[28px] p-5 md:p-10" style={{ background: "var(--surface)", border: "1px solid var(--paper-line)" }}>
               {sent ? (
                 <div className="text-center py-20">
                   <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-5" style={{ background: "rgba(22,163,74,0.1)", color: "#16A34A" }}>

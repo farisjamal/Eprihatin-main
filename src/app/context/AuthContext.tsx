@@ -15,7 +15,7 @@ const AuthContext = createContext<AuthContextType>({
   isLoggedIn: false,
 });
 
-const SESSION_KEY = "eprihatin_admin_role";
+const SESSION_KEY = "ishare_admin_role";
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [currentAdmin, setCurrentAdmin] = useState<AdminProfile | null>(() => {

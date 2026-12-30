@@ -233,26 +233,26 @@ export interface AdminProfile {
 }
 
 export const ADMIN_PROFILES: Record<string, AdminProfile> = {
-  phep: { id: "A001", nama: "Pentadbir PHEP (Demo)", ptj: "PHEP", jawatan: "Pengarah PHEP", emel: "phep.admin@demo.eprihatin.my", avatar: "PA", peranan: "full" },
-  "pusat-islam": { id: "A002", nama: "Pentadbir Pusat Islam (Demo)", ptj: "PUSAT_ISLAM", jawatan: "Pengarah Pusat Islam", emel: "islam.admin@demo.eprihatin.my", avatar: "PI", peranan: "full" },
-  wakaf: { id: "A003", nama: "Pentadbir Wakaf (Demo)", ptj: "WAKAF", jawatan: "Pengurus Wakaf", emel: "wakaf.admin@demo.eprihatin.my", avatar: "WA", peranan: "full" },
-  yayasan: { id: "A004", nama: "Pentadbir Yayasan (Demo)", ptj: "YAYASAN", jawatan: "Ketua Eksekutif Yayasan", emel: "yayasan.admin@demo.eprihatin.my", avatar: "YA", peranan: "full" },
-  kesihatan: { id: "A005", nama: "Pentadbir Kesihatan (Demo)", ptj: "KESIHATAN", jawatan: "Pengarah Perubatan", emel: "kesihatan.admin@demo.eprihatin.my", avatar: "KA", peranan: "full" },
-  fakulti: { id: "A006", nama: "Pentadbir Fakulti (Demo)", ptj: "FAKULTI", jawatan: "Dekan Fakulti TDHEPA", emel: "fakulti.admin@demo.eprihatin.my", avatar: "FA", peranan: "full" },
-  bendahari: { id: "A007", nama: "Pentadbir Bendahari (Demo)", ptj: "BENDAHARI", jawatan: "Bendahari Universiti", emel: "bendahari.admin@demo.eprihatin.my", avatar: "BA", peranan: "bendahari" },
-  tnc: { id: "A008", nama: "Pentadbir TNC HEPA (Demo)", ptj: "TNC_HEPA", jawatan: "Timbalan Naib Canselor HEPA", emel: "tnc.admin@demo.eprihatin.my", avatar: "TA", peranan: "readonly" },
+  phep: { id: "A001", nama: "Pentadbir PHEP (Demo)", ptj: "PHEP", jawatan: "Pengarah PHEP", emel: "phep.admin@demo.ishare.my", avatar: "PA", peranan: "full" },
+  "pusat-islam": { id: "A002", nama: "Pentadbir Pusat Islam (Demo)", ptj: "PUSAT_ISLAM", jawatan: "Pengarah Pusat Islam", emel: "islam.admin@demo.ishare.my", avatar: "PI", peranan: "full" },
+  wakaf: { id: "A003", nama: "Pentadbir Wakaf (Demo)", ptj: "WAKAF", jawatan: "Pengurus Wakaf", emel: "wakaf.admin@demo.ishare.my", avatar: "WA", peranan: "full" },
+  yayasan: { id: "A004", nama: "Pentadbir Yayasan (Demo)", ptj: "YAYASAN", jawatan: "Ketua Eksekutif Yayasan", emel: "yayasan.admin@demo.ishare.my", avatar: "YA", peranan: "full" },
+  kesihatan: { id: "A005", nama: "Pentadbir Kesihatan (Demo)", ptj: "KESIHATAN", jawatan: "Pengarah Perubatan", emel: "kesihatan.admin@demo.ishare.my", avatar: "KA", peranan: "full" },
+  fakulti: { id: "A006", nama: "Pentadbir Fakulti (Demo)", ptj: "FAKULTI", jawatan: "Dekan Fakulti TDHEPA", emel: "fakulti.admin@demo.ishare.my", avatar: "FA", peranan: "full" },
+  bendahari: { id: "A007", nama: "Pentadbir Bendahari (Demo)", ptj: "BENDAHARI", jawatan: "Bendahari Universiti", emel: "bendahari.admin@demo.ishare.my", avatar: "BA", peranan: "bendahari" },
+  tnc: { id: "A008", nama: "Pentadbir TNC HEPA (Demo)", ptj: "TNC_HEPA", jawatan: "Timbalan Naib Canselor HEPA", emel: "tnc.admin@demo.ishare.my", avatar: "TA", peranan: "readonly" },
 };
 
 // ─── DEMO CREDENTIALS ────────────────────────────────────────────────────────
 
 // Demo accounts — password is a single shared demo key defined in Login.tsx
 export const DEMO_CREDENTIALS = [
-  { label: "PHEP (Super Admin)", email: "phep.admin@demo.eprihatin.my", role: "phep" },
-  { label: "Pusat Islam", email: "islam.admin@demo.eprihatin.my", role: "pusat-islam" },
-  { label: "Wakaf & Endowmen", email: "wakaf.admin@demo.eprihatin.my", role: "wakaf" },
-  { label: "Yayasan UTHM", email: "yayasan.admin@demo.eprihatin.my", role: "yayasan" },
-  { label: "Pusat Kesihatan", email: "kesihatan.admin@demo.eprihatin.my", role: "kesihatan" },
-  { label: "Fakulti TDHEPA", email: "fakulti.admin@demo.eprihatin.my", role: "fakulti" },
-  { label: "Pejabat Bendahari", email: "bendahari.admin@demo.eprihatin.my", role: "bendahari" },
-  { label: "TNC HEPA (Baca Sahaja)", email: "tnc.admin@demo.eprihatin.my", role: "tnc" },
+  { label: "PHEP (Super Admin)", email: "phep.admin@demo.ishare.my", role: "phep" },
+  { label: "Pusat Islam", email: "islam.admin@demo.ishare.my", role: "pusat-islam" },
+  { label: "Wakaf & Endowmen", email: "wakaf.admin@demo.ishare.my", role: "wakaf" },
+  { label: "Yayasan UTHM", email: "yayasan.admin@demo.ishare.my", role: "yayasan" },
+  { label: "Pusat Kesihatan", email: "kesihatan.admin@demo.ishare.my", role: "kesihatan" },
+  { label: "Fakulti TDHEPA", email: "fakulti.admin@demo.ishare.my", role: "fakulti" },
+  { label: "Pejabat Bendahari", email: "bendahari.admin@demo.ishare.my", role: "bendahari" },
+  { label: "TNC HEPA (Baca Sahaja)", email: "tnc.admin@demo.ishare.my", role: "tnc" },
 ];

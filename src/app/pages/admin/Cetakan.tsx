@@ -3,6 +3,7 @@ import { Printer, Download, FileText } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { Breadcrumb } from "../../components/shared/Breadcrumb";
 import { PTJ_CONFIGS } from "../../data/mockData";
+import { ResponsiveTable } from "../../components/shared/ResponsiveTable";
 
 
 
@@ -145,7 +146,7 @@ export default function Cetakan() {
             </div>
 
             {previewing ? (
-              <div className="p-8">
+              <div className="p-4 md:p-8">
                 {/* Letterhead */}
                 <div className="text-center mb-8 pb-6" style={{ borderBottom: "2px solid #0A2FA6" }}>
                   <div
@@ -155,7 +156,7 @@ export default function Cetakan() {
                     <span className="text-2xl">❤️</span>
                   </div>
                   <h1 className="font-bold text-[#0F172A] text-lg">UNIVERSITI TUN HUSSEIN ONN MALAYSIA</h1>
-                  <p className="text-[#64748B] text-sm">Sistem e-Prihatin — {ptjConfig.label}</p>
+                  <p className="text-[#64748B] text-sm">Sistem i-Share — {ptjConfig.label}</p>
                   <div
                     className="mt-3 rounded-lg px-4 py-2 inline-block"
                     style={{ background: "rgba(77,159,255,0.08)", border: "1px solid rgba(77,159,255,0.2)" }}
@@ -167,7 +168,7 @@ export default function Cetakan() {
 
                 {/* Mock report content */}
                 <div className="space-y-4">
-                  <div className="grid grid-cols-3 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4">
                     {[
                       { label: "Jumlah Rekod", value: "12" },
                       { label: "Jumlah Sumbangan", value: "RM 45,670" },
@@ -180,7 +181,7 @@ export default function Cetakan() {
                     ))}
                   </div>
 
-                  <table className="w-full text-xs rounded-lg overflow-hidden" style={{ border: "1px solid #E2E8F0" }}>
+                  <ResponsiveTable className="text-xs">
                     <thead>
                       <tr style={{ background: "rgba(77,159,255,0.06)" }}>
                         {["Bil", "Tarikh", "Nama", "Produk", "Jumlah"].map((h) => (
@@ -199,11 +200,11 @@ export default function Cetakan() {
                         </tr>
                       ))}
                     </tbody>
-                  </table>
+                  </ResponsiveTable>
 
                   <div className="text-right pt-3" style={{ borderTop: "1px solid var(--border)" }}>
                     <p className="text-xs text-[var(--muted-foreground)]">Dijana pada: {new Date().toLocaleString("ms-MY")}</p>
-                    <p className="text-xs text-[var(--muted-foreground)]">Sistem e-Prihatin UTHM</p>
+                    <p className="text-xs text-[var(--muted-foreground)]">Sistem i-Share UTHM</p>
                   </div>
                 </div>
               </div>

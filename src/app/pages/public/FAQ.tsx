@@ -4,7 +4,7 @@ import { ChevronDown, ChevronUp } from "lucide-react";
 import { Breadcrumb } from "../../components/shared/Breadcrumb";
 
 const FAQS = [
-  { q: "Apakah itu Sistem e-Prihatin UTHM?", a: "Sistem e-Prihatin UTHM adalah platform dalam talian berpusat untuk pengurusan sumbangan kebajikan universiti. Ia membolehkan penyumbang dari kalangan orang awam, staf, alumni, dan industri untuk menderma kepada pelbagai tabung kebajikan UTHM secara selamat dan mudah." },
+  { q: "Apakah itu Sistem i-Share UTHM?", a: "Sistem i-Share UTHM adalah platform dalam talian berpusat untuk pengurusan sumbangan kebajikan universiti. Ia membolehkan penyumbang dari kalangan orang awam, staf, alumni, dan industri untuk menderma kepada pelbagai tabung kebajikan UTHM secara selamat dan mudah." },
   { q: "Siapa yang boleh menderma melalui sistem ini?", a: "Sesiapa sahaja boleh menderma melalui sistem ini, termasuk orang awam, staf UTHM, alumni, dan pihak industri/korporat. Setiap kategori penyumbang mempunyai pilihan kaedah pembayaran yang berbeza." },
   { q: "Apakah kaedah pembayaran yang diterima?", a: "Kami menerima pembayaran melalui FPX (perbankan dalam talian), pindahan bank terus, dan potongan gaji bulanan (untuk staf UTHM sahaja). Semua pembayaran diproses melalui gerbang pembayaran yang selamat." },
   { q: "Adakah sumbangan saya layak untuk pengecualian cukai?", a: "Ya! UTHM merupakan institusi yang diluluskan di bawah Seksyen 44(6) Akta Cukai Pendapatan 1967. Surat pengecualian cukai akan dijana secara automatik setelah sumbangan anda berjaya diproses." },
@@ -19,10 +19,10 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="max-w-3xl mx-auto px-6 py-10">
+    <div className="max-w-3xl mx-auto px-5 md:px-6 py-10">
       <Breadcrumb items={[{ label: "Utama", onClick: () => navigate("/") }, { label: "Soalan Lazim" }]} />
       <h1 className="text-2xl font-bold text-[#0F172A] mb-2">Soalan Lazim (FAQ)</h1>
-      <p className="text-[#64748B] mb-8">Jawapan kepada soalan-soalan yang sering ditanya berkaitan Sistem e-Prihatin UTHM.</p>
+      <p className="text-[#64748B] mb-8">Jawapan kepada soalan-soalan yang sering ditanya berkaitan Sistem i-Share UTHM.</p>
 
       <div className="space-y-3">
         {FAQS.map((faq, i) => (

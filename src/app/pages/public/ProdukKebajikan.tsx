@@ -33,7 +33,7 @@ export default function ProdukKebajikan() {
     new Intl.NumberFormat("ms-MY", { style: "currency", currency: "MYR", maximumFractionDigits: 0 }).format(n);
 
   return (
-    <div className="max-w-7xl mx-auto px-6 py-8">
+    <div className="max-w-7xl mx-auto px-5 md:px-6 py-8">
       <Breadcrumb items={[{ label: "Utama", onClick: () => navigate("/") }, { label: "Perkhidmatan" }]} />
 
       <div className="mb-8">
@@ -58,12 +58,12 @@ export default function ProdukKebajikan() {
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2 mb-8">
+      <div className="swipe-row flex md:flex-wrap items-center gap-2 pb-2 mb-6 md:mb-8">
         {TABS.map((tab) => (
           <button
             key={tab.key}
             onClick={() => setActiveTab(tab.key)}
-            className="flex-shrink-0 px-4 h-9 rounded-lg text-sm font-medium transition-all"
+            className="flex-shrink-0 px-4 h-11 md:h-9 rounded-lg text-sm font-medium transition-all"
             style={
               activeTab === tab.key
                 ? { background: "var(--primary)", color: "var(--primary-foreground)" }

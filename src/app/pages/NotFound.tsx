@@ -23,7 +23,7 @@ export default function NotFound() {
           <Home className="w-4 h-4" />
           Kembali ke Laman Utama
         </button>
-        <p className="text-xs text-[#6B7280] mt-8">Sistem e-Prihatin UTHM — Universiti Tun Hussein Onn Malaysia</p>
+        <p className="text-xs text-[#6B7280] mt-8">Sistem i-Share UTHM — Universiti Tun Hussein Onn Malaysia</p>
       </div>
     </div>
   );

@@ -4,6 +4,7 @@ import { SYSTEM_USERS, SystemUser } from "../../data/mockData";
 import { StatusBadge } from "../../components/shared/StatusBadge";
 import { Modal } from "../../components/shared/Modal";
 import { Breadcrumb } from "../../components/shared/Breadcrumb";
+import { ResponsiveTable } from "../../components/shared/ResponsiveTable";
 
 export default function PengurusanPengguna() {
   const [users, setUsers] = useState<SystemUser[]>(SYSTEM_USERS);
@@ -49,10 +50,10 @@ export default function PengurusanPengguna() {
   return (
     <div className="space-y-5">
       <Breadcrumb items={[{ label: "Dashboard" }, { label: "Pengurusan Pengguna" }]} />
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-[#0F172A]">Pengurusan Pengguna</h1>
-          <p className="text-[#64748B] text-sm mt-0.5">Urus akaun semua pengguna sistem e-Prihatin</p>
+          <p className="text-[#64748B] text-sm mt-0.5">Urus akaun semua pengguna sistem i-Share</p>
         </div>
         <button
           onClick={() => setAddModal(true)}
@@ -84,59 +85,57 @@ export default function PengurusanPengguna() {
 
       {/* Table */}
       <div className="bg-white border border-[#E2E8F0] rounded-2xl overflow-hidden glass-panel">
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr style={{ background: "rgba(77,159,255,0.06)" }}>
-                {["Nama", "PTj", "Jawatan", "E-mel", "Peranan", "Status", "Tindakan"].map((h) => (
-                  <th key={h} className="px-4 py-3 text-left text-xs whitespace-nowrap uppercase tracking-wide" style={{ color: "#64748B", fontWeight: 600 }}>{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {filtered.map((u, i) => (
-                <tr key={u.id} className="transition-colors" style={{ borderTop: "1px solid #E2E8F0", background: i % 2 === 1 ? "#FAFAFA" : "white" }}
-                  onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "#F0F7FF")}
-                  onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = i % 2 === 1 ? "#FAFAFA" : "white")}
-                >
-                  <td className="px-4 py-3">
-                    <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-full flex items-center justify-center text-white text-[10px] font-bold flex-shrink-0" style={{ background: "#0A2FA6" }}>
-                        {u.nama.split(" ").slice(0, 2).map((w) => w[0]).join("")}
-                      </div>
-                      <p className="text-xs font-medium text-[#0F172A]">{u.nama}</p>
-                    </div>
-                  </td>
-                  <td className="px-4 py-3 text-xs text-[#64748B]">{u.ptj}</td>
-                  <td className="px-4 py-3 text-xs text-[#64748B]">{u.jawatan}</td>
-                  <td className="px-4 py-3 text-xs text-[#0F172A]">{u.emel}</td>
-                  <td className="px-4 py-3">
-                    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium" style={
-                      u.peranan === "Kategori 1" ? { background: "rgba(10,47,166,0.08)", color: "#0A2FA6", border: "1px solid rgba(10,47,166,0.2)" } :
-                      u.peranan === "Kategori 2" ? { background: "rgba(77,159,255,0.08)", color: "#4D9FFF", border: "1px solid rgba(77,159,255,0.2)" } :
-                      { background: "rgba(249,168,37,0.08)", color: "#D97706", border: "1px solid rgba(249,168,37,0.2)" }
-                    }>
-                      {u.peranan}
-                    </span>
-                  </td>
-                  <td className="px-4 py-3"><StatusBadge status={u.status} /></td>
-                  <td className="px-4 py-3">
-                    <div className="flex gap-1">
-                      <button onClick={() => openEdit(u)} className="inline-flex items-center gap-1 h-7 px-2 text-xs rounded-lg transition-all" style={{ background: "rgba(77,159,255,0.10)", border: "1px solid rgba(77,159,255,0.35)", color: "#0A2FA6", fontWeight: 600 }}>
-                        <Edit2 className="w-3 h-3" />
-                        Edit
-                      </button>
-                      <button onClick={() => toggleUserStatus(u.id)} className="inline-flex items-center gap-1 h-7 px-2 text-xs rounded-lg transition-all" style={u.status === "Aktif" ? { background: "rgba(220,38,38,0.08)", border: "1px solid rgba(220,38,38,0.25)", color: "#DC2626", fontWeight: 600 } : { background: "rgba(22,163,74,0.08)", border: "1px solid rgba(22,163,74,0.25)", color: "#16A34A", fontWeight: 600 }}>
-                        <UserX className="w-3 h-3" />
-                        {u.status === "Aktif" ? "Nyahaktif" : "Aktif"}
-                      </button>
-                    </div>
-                  </td>
-                </tr>
+        <ResponsiveTable>
+          <thead>
+            <tr style={{ background: "rgba(77,159,255,0.06)" }}>
+              {["Nama", "PTj", "Jawatan", "E-mel", "Peranan", "Status", "Tindakan"].map((h) => (
+                <th key={h} className="px-4 py-3 text-left text-xs whitespace-nowrap uppercase tracking-wide" style={{ color: "#64748B", fontWeight: 600 }}>{h}</th>
               ))}
-            </tbody>
-          </table>
-        </div>
+            </tr>
+          </thead>
+          <tbody>
+            {filtered.map((u, i) => (
+              <tr key={u.id} className="transition-colors" style={{ borderTop: "1px solid #E2E8F0", background: i % 2 === 1 ? "#FAFAFA" : "white" }}
+                onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "#F0F7FF")}
+                onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = i % 2 === 1 ? "#FAFAFA" : "white")}
+              >
+                <td className="px-4 py-3">
+                  <div className="flex items-center gap-2">
+                    <div className="w-7 h-7 rounded-full flex items-center justify-center text-white text-[10px] font-bold flex-shrink-0" style={{ background: "#0A2FA6" }}>
+                      {u.nama.split(" ").slice(0, 2).map((w) => w[0]).join("")}
+                    </div>
+                    <p className="text-xs font-medium text-[#0F172A]">{u.nama}</p>
+                  </div>
+                </td>
+                <td className="px-4 py-3 text-xs text-[#64748B]">{u.ptj}</td>
+                <td className="px-4 py-3 text-xs text-[#64748B]">{u.jawatan}</td>
+                <td className="px-4 py-3 text-xs text-[#0F172A]">{u.emel}</td>
+                <td className="px-4 py-3">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium" style={
+                    u.peranan === "Kategori 1" ? { background: "rgba(10,47,166,0.08)", color: "#0A2FA6", border: "1px solid rgba(10,47,166,0.2)" } :
+                    u.peranan === "Kategori 2" ? { background: "rgba(77,159,255,0.08)", color: "#4D9FFF", border: "1px solid rgba(77,159,255,0.2)" } :
+                    { background: "rgba(249,168,37,0.08)", color: "#D97706", border: "1px solid rgba(249,168,37,0.2)" }
+                  }>
+                    {u.peranan}
+                  </span>
+                </td>
+                <td className="px-4 py-3"><StatusBadge status={u.status} /></td>
+                <td className="px-4 py-3">
+                  <div className="flex gap-1">
+                    <button onClick={() => openEdit(u)} className="inline-flex items-center gap-1 h-7 px-2 text-xs rounded-lg transition-all" style={{ background: "rgba(77,159,255,0.10)", border: "1px solid rgba(77,159,255,0.35)", color: "#0A2FA6", fontWeight: 600 }}>
+                      <Edit2 className="w-3 h-3" />
+                      Edit
+                    </button>
+                    <button onClick={() => toggleUserStatus(u.id)} className="inline-flex items-center gap-1 h-7 px-2 text-xs rounded-lg transition-all" style={u.status === "Aktif" ? { background: "rgba(220,38,38,0.08)", border: "1px solid rgba(220,38,38,0.25)", color: "#DC2626", fontWeight: 600 } : { background: "rgba(22,163,74,0.08)", border: "1px solid rgba(22,163,74,0.25)", color: "#16A34A", fontWeight: 600 }}>
+                      <UserX className="w-3 h-3" />
+                      {u.status === "Aktif" ? "Nyahaktif" : "Aktif"}
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </ResponsiveTable>
       </div>
 
       {/* Edit Modal */}

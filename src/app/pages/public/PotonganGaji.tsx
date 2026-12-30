@@ -49,7 +49,7 @@ export default function PotonganGaji() {
 
   if (submitted) {
     return (
-      <div className="max-w-xl mx-auto px-6 py-16 text-center">
+      <div className="max-w-xl mx-auto px-5 md:px-6 py-16 text-center">
         <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4" style={{ background: "rgba(22,163,74,0.10)", border: "1px solid rgba(22,163,74,0.2)" }}>
           <CheckCircle className="w-10 h-10 text-[#16A34A]" />
         </div>
@@ -76,7 +76,7 @@ export default function PotonganGaji() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto px-6 py-8">
+    <div className="max-w-2xl mx-auto px-5 md:px-6 py-8">
       <Breadcrumb
         items={[
           { label: "Utama", onClick: () => navigate("/") },

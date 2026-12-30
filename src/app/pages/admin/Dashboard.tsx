@@ -9,6 +9,7 @@ import { MONTHLY_DONATIONS, DONATIONS, WELFARE_PRODUCTS, SALARY_DEDUCTIONS, PTJ_
 import { StatsCard } from "../../components/shared/StatsCard";
 import { StatusBadge } from "../../components/shared/StatusBadge";
 import { Breadcrumb } from "../../components/shared/Breadcrumb";
+import { ResponsiveTable } from "../../components/shared/ResponsiveTable";
 
 const formatRM = (n: number) =>
   new Intl.NumberFormat("ms-MY", { style: "currency", currency: "MYR", maximumFractionDigits: 0 }).format(n);
@@ -250,65 +251,63 @@ export default function Dashboard() {
             {isBendahari ? "Permohonan Potongan Gaji Terkini" : "Sumbangan Terkini"}
           </h2>
         </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr style={{ background: "rgba(77,159,255,0.06)" }}>
-                {(isBendahari
-                  ? ["Tarikh", "No. Pekerja", "Nama Staf", "Tabung", "Amaun/Bulan", "Status"]
-                  : ["Tarikh", "Nama Penyumbang", "Produk", "Jumlah", "Kaedah", "Status"]
-                ).map((h) => (
-                  <th key={h} className="px-4 py-3 text-left text-xs font-bold text-[#0F172A] whitespace-nowrap uppercase tracking-wide" style={{ color: "#64748B", fontWeight: 600 }}>
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {isBendahari ? (
-                SALARY_DEDUCTIONS.slice(0, 7).map((d, i) => (
-                  <tr
-                    key={d.id}
-                    className="transition-colors"
-                    style={{
-                      borderTop: "1px solid #E2E8F0",
-                      background: i % 2 === 1 ? "#FAFAFA" : "white",
-                    }}
-                    onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "#F0F7FF")}
-                    onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = i % 2 === 1 ? "#FAFAFA" : "white")}
-                  >
-                    <td className="px-4 py-3 text-xs text-[var(--muted-foreground)] whitespace-nowrap">{d.tarikhPermohonan}</td>
-                    <td className="px-4 py-3 text-xs font-mono text-[var(--primary)]">{d.noPerkerja}</td>
-                    <td className="px-4 py-3 text-xs font-medium text-[var(--foreground)]">{d.namaStaf}</td>
-                    <td className="px-4 py-3 text-xs text-[var(--muted-foreground)] max-w-[160px]"><p className="truncate">{d.tabung}</p></td>
-                    <td className="px-4 py-3 text-xs font-semibold">RM {d.amaunSebulan}</td>
-                    <td className="px-4 py-3"><StatusBadge status={d.status} /></td>
-                  </tr>
-                ))
-              ) : (
-                (isReadonly ? DONATIONS : myDonations.length > 0 ? myDonations : DONATIONS).slice(0, 8).map((d, i) => (
-                  <tr
-                    key={d.id}
-                    className="transition-colors"
-                    style={{
-                      borderTop: "1px solid #E2E8F0",
-                      background: i % 2 === 1 ? "#FAFAFA" : "white",
-                    }}
-                    onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "#F0F7FF")}
-                    onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = i % 2 === 1 ? "#FAFAFA" : "white")}
-                  >
-                    <td className="px-4 py-3 text-xs text-[var(--muted-foreground)] whitespace-nowrap">{d.tarikhMasa}</td>
-                    <td className="px-4 py-3 text-xs font-medium text-[var(--foreground)]">{d.namaPenyumbang}</td>
-                    <td className="px-4 py-3 text-xs text-[var(--muted-foreground)] max-w-[180px]"><p className="truncate">{d.produk}</p></td>
-                    <td className="px-4 py-3 text-xs font-semibold text-[var(--primary)] whitespace-nowrap">{formatRM(d.jumlah)}</td>
-                    <td className="px-4 py-3 text-xs text-[var(--muted-foreground)] whitespace-nowrap">{d.kaedahBayaran}</td>
-                    <td className="px-4 py-3"><StatusBadge status={d.status} /></td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
+        <ResponsiveTable>
+          <thead>
+            <tr style={{ background: "rgba(77,159,255,0.06)" }}>
+              {(isBendahari
+                ? ["Tarikh", "No. Pekerja", "Nama Staf", "Tabung", "Amaun/Bulan", "Status"]
+                : ["Tarikh", "Nama Penyumbang", "Produk", "Jumlah", "Kaedah", "Status"]
+              ).map((h) => (
+                <th key={h} className="px-4 py-3 text-left text-xs font-bold text-[#0F172A] whitespace-nowrap uppercase tracking-wide" style={{ color: "#64748B", fontWeight: 600 }}>
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {isBendahari ? (
+              SALARY_DEDUCTIONS.slice(0, 7).map((d, i) => (
+                <tr
+                  key={d.id}
+                  className="transition-colors"
+                  style={{
+                    borderTop: "1px solid #E2E8F0",
+                    background: i % 2 === 1 ? "#FAFAFA" : "white",
+                  }}
+                  onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "#F0F7FF")}
+                  onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = i % 2 === 1 ? "#FAFAFA" : "white")}
+                >
+                  <td className="px-4 py-3 text-xs text-[var(--muted-foreground)] whitespace-nowrap">{d.tarikhPermohonan}</td>
+                  <td className="px-4 py-3 text-xs font-mono text-[var(--primary)]">{d.noPerkerja}</td>
+                  <td className="px-4 py-3 text-xs font-medium text-[var(--foreground)]">{d.namaStaf}</td>
+                  <td className="px-4 py-3 text-xs text-[var(--muted-foreground)] max-w-[160px]"><p className="truncate">{d.tabung}</p></td>
+                  <td className="px-4 py-3 text-xs font-semibold">RM {d.amaunSebulan}</td>
+                  <td className="px-4 py-3"><StatusBadge status={d.status} /></td>
+                </tr>
+              ))
+            ) : (
+              (isReadonly ? DONATIONS : myDonations.length > 0 ? myDonations : DONATIONS).slice(0, 8).map((d, i) => (
+                <tr
+                  key={d.id}
+                  className="transition-colors"
+                  style={{
+                    borderTop: "1px solid #E2E8F0",
+                    background: i % 2 === 1 ? "#FAFAFA" : "white",
+                  }}
+                  onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "#F0F7FF")}
+                  onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = i % 2 === 1 ? "#FAFAFA" : "white")}
+                >
+                  <td className="px-4 py-3 text-xs text-[var(--muted-foreground)] whitespace-nowrap">{d.tarikhMasa}</td>
+                  <td className="px-4 py-3 text-xs font-medium text-[var(--foreground)]">{d.namaPenyumbang}</td>
+                  <td className="px-4 py-3 text-xs text-[var(--muted-foreground)] max-w-[180px]"><p className="truncate">{d.produk}</p></td>
+                  <td className="px-4 py-3 text-xs font-semibold text-[var(--primary)] whitespace-nowrap">{formatRM(d.jumlah)}</td>
+                  <td className="px-4 py-3 text-xs text-[var(--muted-foreground)] whitespace-nowrap">{d.kaedahBayaran}</td>
+                  <td className="px-4 py-3"><StatusBadge status={d.status} /></td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </ResponsiveTable>
       </div>
     </div>
   );

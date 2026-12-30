@@ -85,7 +85,7 @@ export default function Login() {
           >
             <Heart className="w-8 h-8 text-white" fill="white" />
           </div>
-          <h1 className="text-2xl font-bold text-white">e-Prihatin</h1>
+          <h1 className="text-2xl font-bold text-white">i-Share</h1>
           <p className="text-white/70 text-sm mt-1">Sistem Pengurusan Kebajikan UTHM</p>
         </div>
 
@@ -229,12 +229,12 @@ export default function Login() {
             onClick={() => navigate("/")}
             className="text-white/60 text-xs hover:text-white transition-colors"
           >
-            ← Kembali ke Laman Utama e-Prihatin
+            ← Kembali ke Laman Utama i-Share
           </button>
         </div>
 
         <p className="text-center text-white/40 text-[10px] mt-4">
-          Sistem e-Prihatin UTHM — Universiti Tun Hussein Onn Malaysia
+          Sistem i-Share UTHM — Universiti Tun Hussein Onn Malaysia
         </p>
       </div>
     </div>

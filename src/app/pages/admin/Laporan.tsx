@@ -7,6 +7,7 @@ import { useAuth } from "../../context/AuthContext";
 import { MONTHLY_DONATIONS, WELFARE_PRODUCTS, DONATIONS, PTJ_CONFIGS } from "../../data/mockData";
 import { StatsCard } from "../../components/shared/StatsCard";
 import { Breadcrumb } from "../../components/shared/Breadcrumb";
+import { ResponsiveTable } from "../../components/shared/ResponsiveTable";
 
 const PIE_COLORS = ["#4D9FFF", "#F9A825", "#0A2FA6", "#7C3AED", "#DC2626", "#0891B2"];
 
@@ -61,7 +62,7 @@ export default function Laporan() {
   return (
     <div className="space-y-5">
       <Breadcrumb items={[{ label: "Dashboard" }, { label: "Laporan & Statistik" }]} />
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-[#0F172A]">
             {isReadonly ? "Laporan Sumbangan (Tontonan Sahaja)" : "Laporan & Statistik"}
@@ -218,46 +219,44 @@ export default function Laporan() {
         <div className="px-5 py-4" style={{ borderBottom: "1px solid rgba(226,232,240,0.6)" }}>
           <h2 className="font-semibold text-[#0F172A]" style={{ fontWeight: 700 }}>Ringkasan Mengikut Produk</h2>
         </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr style={{ background: "rgba(77,159,255,0.06)" }}>
-                {["Bil", "Nama Produk", "PTj", "Bilangan Sumbangan", "Jumlah (RM)"].map((h) => (
-                  <th key={h} className="px-4 py-3 text-left text-xs uppercase tracking-wide" style={{ color: "#64748B", fontWeight: 600 }}>{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {myProducts.map((p, i) => (
-                <tr
-                  key={p.id}
-                  className="transition-colors"
-                  style={{
-                    borderTop: "1px solid #E2E8F0",
-                    background: i % 2 === 1 ? "#FAFAFA" : "white",
-                  }}
-                  onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "#F0F7FF")}
-                  onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = i % 2 === 1 ? "#FAFAFA" : "white")}
-                >
-                  <td className="px-4 py-3 text-xs text-[#64748B]">{i + 1}</td>
-                  <td className="px-4 py-3 text-xs font-medium text-[#0F172A]">{p.nama}</td>
-                  <td className="px-4 py-3 text-xs text-[#64748B]">{p.ptjLabel}</td>
-                  <td className="px-4 py-3 text-xs text-[#0F172A]">{p.bilanganPenyumbang.toLocaleString()}</td>
-                  <td className="px-4 py-3 text-xs font-semibold text-[#0A2FA6]">{formatRM(p.jumlahTerkumpul)}</td>
-                </tr>
+        <ResponsiveTable>
+          <thead>
+            <tr style={{ background: "rgba(77,159,255,0.06)" }}>
+              {["Bil", "Nama Produk", "PTj", "Bilangan Sumbangan", "Jumlah (RM)"].map((h) => (
+                <th key={h} className="px-4 py-3 text-left text-xs uppercase tracking-wide" style={{ color: "#64748B", fontWeight: 600 }}>{h}</th>
               ))}
-              <tr style={{ borderTop: "2px solid #0A2FA6", background: "rgba(77,159,255,0.06)" }}>
-                <td colSpan={3} className="px-4 py-3 text-xs font-bold text-[#0F172A]">JUMLAH</td>
-                <td className="px-4 py-3 text-xs font-bold text-[#0F172A]">
-                  {myProducts.reduce((sum, p) => sum + p.bilanganPenyumbang, 0).toLocaleString()}
-                </td>
-                <td className="px-4 py-3 text-xs font-bold text-[#0A2FA6]">
-                  {formatRM(myProducts.reduce((sum, p) => sum + p.jumlahTerkumpul, 0))}
-                </td>
+            </tr>
+          </thead>
+          <tbody>
+            {myProducts.map((p, i) => (
+              <tr
+                key={p.id}
+                className="transition-colors"
+                style={{
+                  borderTop: "1px solid #E2E8F0",
+                  background: i % 2 === 1 ? "#FAFAFA" : "white",
+                }}
+                onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "#F0F7FF")}
+                onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = i % 2 === 1 ? "#FAFAFA" : "white")}
+              >
+                <td className="px-4 py-3 text-xs text-[#64748B]">{i + 1}</td>
+                <td className="px-4 py-3 text-xs font-medium text-[#0F172A]">{p.nama}</td>
+                <td className="px-4 py-3 text-xs text-[#64748B]">{p.ptjLabel}</td>
+                <td className="px-4 py-3 text-xs text-[#0F172A]">{p.bilanganPenyumbang.toLocaleString()}</td>
+                <td className="px-4 py-3 text-xs font-semibold text-[#0A2FA6]">{formatRM(p.jumlahTerkumpul)}</td>
               </tr>
-            </tbody>
-          </table>
-        </div>
+            ))}
+            <tr style={{ borderTop: "2px solid #0A2FA6", background: "rgba(77,159,255,0.06)" }}>
+              <td colSpan={3} className="px-4 py-3 text-xs font-bold text-[#0F172A]">JUMLAH</td>
+              <td className="px-4 py-3 text-xs font-bold text-[#0F172A]">
+                {myProducts.reduce((sum, p) => sum + p.bilanganPenyumbang, 0).toLocaleString()}
+              </td>
+              <td className="px-4 py-3 text-xs font-bold text-[#0A2FA6]">
+                {formatRM(myProducts.reduce((sum, p) => sum + p.jumlahTerkumpul, 0))}
+              </td>
+            </tr>
+          </tbody>
+        </ResponsiveTable>
       </div>
     </div>
   );

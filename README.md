@@ -1,5 +1,5 @@
 
-# e-Prihatin
+# i-Share
 
 An interface prototype for managing UTHM welfare donations. The project brings together donor journeys, welfare fund catalogues, salary deductions, and role-based dashboards in a single React application.
 

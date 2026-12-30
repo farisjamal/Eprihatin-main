@@ -22,7 +22,7 @@ export default function ButiranProduk() {
 
   if (!product) {
     return (
-      <div className="max-w-4xl mx-auto px-6 py-16 text-center">
+      <div className="max-w-4xl mx-auto px-5 md:px-6 py-16 text-center">
         <h1 className="text-2xl font-bold text-[#0F172A] mb-2">Produk Tidak Dijumpai</h1>
         <button onClick={() => navigate("/perkhidmatan")} className="text-[#0A2FA6] hover:underline">
           ← Kembali ke Senarai Produk
@@ -85,7 +85,7 @@ export default function ButiranProduk() {
     }`;
 
   return (
-    <div className="max-w-7xl mx-auto px-6 py-8">
+    <div className="max-w-7xl mx-auto px-5 md:px-6 py-8">
       <Breadcrumb
         items={[
           { label: "Utama", onClick: () => navigate("/") },
@@ -123,7 +123,7 @@ export default function ButiranProduk() {
           </div>
 
           {/* Stats */}
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-3 md:gap-4">
             <div className="rounded-xl p-4" style={{ background: "rgba(77,159,255,0.08)", border: "1px solid rgba(77,159,255,0.15)" }}>
               <div className="flex items-center gap-2 text-[#0A2FA6] mb-1">
                 <TrendingUp className="w-4 h-4" />
@@ -162,7 +162,7 @@ export default function ButiranProduk() {
 
         {/* Right — Donation Form */}
         <div className="lg:col-span-2">
-          <div className="p-6 sticky top-24 glass-panel">
+          <div className="p-5 md:p-6 lg:sticky lg:top-24 glass-panel">
             <h2 className="font-bold text-[#0F172A] text-lg mb-5 pb-2 border-b-2 border-[#0A2FA6] inline-block" style={{ fontWeight: 700 }}>
               Borang Sumbangan
             </h2>

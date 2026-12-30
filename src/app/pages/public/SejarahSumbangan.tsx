@@ -12,6 +12,7 @@ import {
 import { DONATIONS } from "../../data/mockData";
 import { StatusBadge } from "../../components/shared/StatusBadge";
 import { Breadcrumb } from "../../components/shared/Breadcrumb";
+import { ResponsiveTable } from "../../components/shared/ResponsiveTable";
 
 // PTj label map
 const PTJ_LABEL: Record<string, string> = {
@@ -88,7 +89,7 @@ export default function SejarahSumbangan() {
     }`;
 
   return (
-    <div className="max-w-5xl mx-auto px-6 py-8">
+    <div className="max-w-5xl mx-auto px-5 md:px-6 py-8">
       <Breadcrumb
         items={[
           { label: "Utama", onClick: () => navigate("/") },
@@ -243,74 +244,72 @@ export default function SejarahSumbangan() {
                   Senarai Sumbangan
                 </h2>
               </div>
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr style={{ background: "rgba(77,159,255,0.06)" }}>
-                      {[
-                        "Tarikh",
-                        "Produk Kebajikan",
-                        "PTj",
-                        "Jumlah (RM)",
-                        "Kaedah",
-                        "Status",
-                        "Tindakan",
-                      ].map((h) => (
-                        <th
-                          key={h}
-                          className="px-4 py-3 text-left text-xs whitespace-nowrap uppercase tracking-wide"
-                          style={{ color: "#64748B", fontWeight: 600 }}
-                        >
-                          {h}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {results.map((d, i) => (
-                      <tr
-                        key={d.id}
-                        className="transition-colors"
-                        style={{
-                          borderTop: "1px solid #E2E8F0",
-                          background: i % 2 === 1 ? "#FAFAFA" : "white",
-                        }}
-                        onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "#F0F7FF")}
-                        onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = i % 2 === 1 ? "#FAFAFA" : "white")}
+              <ResponsiveTable>
+                <thead>
+                  <tr style={{ background: "rgba(77,159,255,0.06)" }}>
+                    {[
+                      "Tarikh",
+                      "Produk Kebajikan",
+                      "PTj",
+                      "Jumlah (RM)",
+                      "Kaedah",
+                      "Status",
+                      "Tindakan",
+                    ].map((h) => (
+                      <th
+                        key={h}
+                        className="px-4 py-3 text-left text-xs whitespace-nowrap uppercase tracking-wide"
+                        style={{ color: "#64748B", fontWeight: 600 }}
                       >
-                        <td className="px-4 py-3 text-xs text-[#64748B] whitespace-nowrap">{d.tarikhMasa}</td>
-                        <td className="px-4 py-3 text-xs text-[#0F172A] max-w-[180px]">
-                          <p className="truncate font-medium">{d.produk}</p>
-                          <p className="text-[#64748B] font-mono text-[11px] mt-0.5">{d.noRujukan}</p>
-                        </td>
-                        <td className="px-4 py-3 text-xs text-[#64748B] whitespace-nowrap">{PTJ_LABEL[d.ptj] ?? d.ptj}</td>
-                        <td className="px-4 py-3 text-xs font-semibold text-[#0F172A] whitespace-nowrap">{formatRM(d.jumlah)}</td>
-                        <td className="px-4 py-3 text-xs text-[#64748B] whitespace-nowrap">{d.kaedahBayaran}</td>
-                        <td className="px-4 py-3"><StatusBadge status={d.status} /></td>
-                        <td className="px-4 py-3">
-                          <div className="flex items-center gap-1.5">
-                            {d.status === "Berjaya" && (
-                              <button className="inline-flex items-center gap-1 h-7 px-2.5 text-xs rounded-lg transition-all" style={{ background: "rgba(77,159,255,0.10)", border: "1px solid rgba(77,159,255,0.35)", color: "#0A2FA6", fontWeight: 600 }}>
-                                <Download className="w-3 h-3" />
-                                <span>Resit</span>
-                              </button>
-                            )}
-                            {hasTaxLetter(d) && (
-                              <button className="inline-flex items-center gap-1 h-7 px-2.5 text-xs rounded-lg transition-all" style={{ background: "rgba(249,168,37,0.10)", border: "1px solid rgba(249,168,37,0.35)", color: "#92400E", fontWeight: 600 }}>
-                                <FileText className="w-3 h-3" />
-                                <span>Surat Cukai</span>
-                              </button>
-                            )}
-                            {d.status !== "Berjaya" && !hasTaxLetter(d) && (
-                              <span className="text-xs text-[#D1D5DB]">—</span>
-                            )}
-                          </div>
-                        </td>
-                      </tr>
+                        {h}
+                      </th>
                     ))}
-                  </tbody>
-                </table>
-              </div>
+                  </tr>
+                </thead>
+                <tbody>
+                  {results.map((d, i) => (
+                    <tr
+                      key={d.id}
+                      className="transition-colors"
+                      style={{
+                        borderTop: "1px solid #E2E8F0",
+                        background: i % 2 === 1 ? "#FAFAFA" : "white",
+                      }}
+                      onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "#F0F7FF")}
+                      onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = i % 2 === 1 ? "#FAFAFA" : "white")}
+                    >
+                      <td className="px-4 py-3 text-xs text-[#64748B] whitespace-nowrap">{d.tarikhMasa}</td>
+                      <td className="px-4 py-3 text-xs text-[#0F172A] max-w-[180px]">
+                        <p className="truncate font-medium">{d.produk}</p>
+                        <p className="text-[#64748B] font-mono text-[11px] mt-0.5">{d.noRujukan}</p>
+                      </td>
+                      <td className="px-4 py-3 text-xs text-[#64748B] whitespace-nowrap">{PTJ_LABEL[d.ptj] ?? d.ptj}</td>
+                      <td className="px-4 py-3 text-xs font-semibold text-[#0F172A] whitespace-nowrap">{formatRM(d.jumlah)}</td>
+                      <td className="px-4 py-3 text-xs text-[#64748B] whitespace-nowrap">{d.kaedahBayaran}</td>
+                      <td className="px-4 py-3"><StatusBadge status={d.status} /></td>
+                      <td className="px-4 py-3">
+                        <div className="flex items-center gap-1.5">
+                          {d.status === "Berjaya" && (
+                            <button className="inline-flex items-center gap-1 h-7 px-2.5 text-xs rounded-lg transition-all" style={{ background: "rgba(77,159,255,0.10)", border: "1px solid rgba(77,159,255,0.35)", color: "#0A2FA6", fontWeight: 600 }}>
+                              <Download className="w-3 h-3" />
+                              <span>Resit</span>
+                            </button>
+                          )}
+                          {hasTaxLetter(d) && (
+                            <button className="inline-flex items-center gap-1 h-7 px-2.5 text-xs rounded-lg transition-all" style={{ background: "rgba(249,168,37,0.10)", border: "1px solid rgba(249,168,37,0.35)", color: "#92400E", fontWeight: 600 }}>
+                              <FileText className="w-3 h-3" />
+                              <span>Surat Cukai</span>
+                            </button>
+                          )}
+                          {d.status !== "Berjaya" && !hasTaxLetter(d) && (
+                            <span className="text-xs text-[#D1D5DB]">—</span>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </ResponsiveTable>
 
               <div className="px-5 py-3" style={{ borderTop: "1px solid #E2E8F0", background: "#F8F9FB" }}>
                 <p className="text-xs text-[#64748B]">
