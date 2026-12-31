@@ -4,7 +4,7 @@ import { Breadcrumb } from "../../components/shared/Breadcrumb";
 
 export default function TetapanSistem() {
   const [settings, setSettings] = useState({
-    namaSystem: "Sistem e-Prihatin UTHM",
+    namaSystem: "Sistem i-Share UTHM",
     emelNotifikasi: "eprihatin@uthm.edu.my",
     kadarCukai: "5",
     notifDerma: true,
@@ -37,10 +37,10 @@ export default function TetapanSistem() {
   return (
     <div className="space-y-5">
       <Breadcrumb items={[{ label: "Dashboard" }, { label: "Tetapan Sistem" }]} />
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-[#0F172A]">Tetapan Sistem</h1>
-          <p className="text-[#64748B] text-sm mt-0.5">Konfigurasi sistem e-Prihatin UTHM</p>
+          <p className="text-[#64748B] text-sm mt-0.5">Konfigurasi sistem i-Share UTHM</p>
         </div>
         <button
           onClick={handleSave}

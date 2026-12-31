@@ -1,12 +1,20 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useLocation, Outlet } from "react-router";
 import { Menu, X, Phone, Mail, MapPin, Heart } from "lucide-react";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
+import { useOverlay } from "../../hooks/useOverlay";
+import { PageScroll } from "../shared/PageScroll";
 
 export function PublicLayout() {
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const isDesktop = useMediaQuery("(min-width: 768px)");
+  const menuOpen = mobileOpen && !isDesktop;
+  const closeMenu = () => setMobileOpen(false);
+
+  useOverlay(menuOpen, closeMenu);
 
   const navLinks = [
     { label: "Utama", path: "/" },
@@ -34,12 +42,19 @@ export function PublicLayout() {
 
   return (
     <div
-      className={`min-h-screen flex flex-col relative ${!isHome ? "spatial-ui" : ""}`}
+      className={`min-h-svh flex flex-col relative ${!isHome ? "spatial-ui" : ""}`}
       style={{ fontFamily: "var(--font-sans)", background: "var(--background)" }}
     >
-      {/* Header — floating pill nav */}
-      <header className="fixed top-0 left-0 right-0 z-50">
-        <div className="max-w-7xl mx-auto w-full px-6 pt-5 flex items-center justify-between gap-4">
+      <PageScroll />
+
+      {/* Tap-away backdrop behind the mobile menu */}
+      {menuOpen && (
+        <div className="fixed inset-0 z-40 menu-backdrop" style={{ background: "rgba(6,15,51,0.45)" }} onClick={closeMenu} aria-hidden="true" />
+      )}
+
+      {/* Header — floating pill nav on desktop, solid bar on phones once off the hero */}
+      <header className={`fixed top-0 left-0 right-0 z-50 ${overHero ? "" : "mobile-bar"}`}>
+        <div className="max-w-7xl mx-auto w-full px-5 md:px-6 py-3 md:pt-5 md:pb-0 flex items-center justify-between gap-4">
           {/* Wordmark */}
           <button onClick={() => navigate("/")} className="flex items-center gap-2.5 leading-none flex-shrink-0">
             <span className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: "#0A2FA6" }}>
@@ -47,7 +62,7 @@ export function PublicLayout() {
             </span>
             <span className="flex flex-col items-start">
               <span className="font-display text-[19px] font-semibold tracking-tight transition-colors" style={{ color: brandColor }}>
-                e-Prihatin
+                i-Share
               </span>
               <span className="transition-colors" style={{ color: brandSub, letterSpacing: "0.3em", fontSize: "9px", fontWeight: 600 }}>
                 UTHM
@@ -88,61 +103,63 @@ export function PublicLayout() {
             className="md:hidden w-11 h-11 rounded-full flex items-center justify-center"
             style={{ background: "rgba(255,255,255,0.92)", color: "#0A2FA6", boxShadow: "0 8px 24px rgba(23,23,26,0.10)" }}
             onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label={mobileOpen ? "Tutup menu" : "Buka menu"}
+            aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
           >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
 
         {/* Mobile Nav */}
-        {mobileOpen && (
-          <div className="md:hidden mx-6 mt-3 px-5 py-5 space-y-2 rounded-[24px]" style={{ background: "#FFFFFF", border: "1px solid var(--paper-line)", boxShadow: "0 12px 32px rgba(23,23,26,0.12)" }}>
+        {menuOpen && (
+          <nav id="mobile-menu" aria-label="Menu utama" className="menu-panel absolute left-4 right-4 top-full mt-2 p-4 space-y-1.5 rounded-[24px]" style={{ background: "#FFFFFF", border: "1px solid var(--paper-line)", boxShadow: "0 12px 32px rgba(23,23,26,0.12)" }}>
             {navLinks.map((link) => (
               <button
                 key={link.path}
-                onClick={() => { navigate(link.path); setMobileOpen(false); }}
-                className="block w-full text-left px-4 py-2.5 rounded-full text-sm font-semibold"
+                onClick={() => { navigate(link.path); closeMenu(); }}
+                className="block w-full text-left px-5 h-12 rounded-full text-[15px] font-semibold"
                 style={isActive(link.path) ? { background: "#0A2FA6", color: "#fff" } : { color: "#17171A" }}
               >
                 {link.label}
               </button>
             ))}
             <button
-              onClick={() => { navigate("/login"); setMobileOpen(false); }}
-              className="w-full h-11 rounded-full mt-2 font-semibold text-sm"
+              onClick={() => { navigate("/login"); closeMenu(); }}
+              className="w-full h-12 rounded-full mt-2 font-semibold text-[15px]"
               style={{ background: "#0A2FA6", color: "#fff" }}
             >
               Log Masuk
             </button>
-          </div>
+          </nav>
         )}
       </header>
 
       {/* Main Content */}
-      <main className={`flex-1 ${!isHome ? "pt-28" : ""}`}>
+      <main className={`flex-1 ${!isHome ? "pt-20 md:pt-28" : ""}`}>
         <Outlet />
       </main>
 
       {/* Footer — light, newsletter + columns */}
       <footer style={{ background: "var(--background)", borderTop: "1px solid var(--paper-line)" }}>
-        <div className="max-w-7xl mx-auto px-6 py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div className="max-w-7xl mx-auto px-5 md:px-6 py-12 md:py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-12">
             {/* Newsletter */}
             <div>
               <button onClick={() => navigate("/")} className="flex items-center gap-2.5 mb-6">
                 <span className="w-9 h-9 rounded-full flex items-center justify-center" style={{ background: "#0A2FA6" }}>
                   <Heart className="w-4 h-4 text-white" fill="currentColor" />
                 </span>
-                <span className="font-display text-xl font-semibold text-[#17171A]">e-Prihatin</span>
+                <span className="font-display text-xl font-semibold text-[#17171A]">i-Share</span>
               </button>
               <h3 className="border-b-0 pb-0 mb-0 font-display font-semibold text-[#17171A] text-[26px] md:text-[32px] leading-tight max-w-sm">
-                Langgan berita<br />e-Prihatin hari ini.
+                Langgan berita<br />i-Share hari ini.
               </h3>
               <div className="flex items-center gap-2 mt-6 max-w-md">
                 <input
                   type="email"
                   placeholder="E-mel anda"
-                  className="flex-1 h-12 px-5 rounded-full text-sm outline-none"
+                  className="flex-1 min-w-0 h-12 px-5 rounded-full text-sm outline-none"
                   style={{ background: "var(--surface)", border: "1px solid var(--paper-line)", color: "#17171A" }}
                 />
                 <button className="h-12 px-6 rounded-full font-semibold text-sm flex-shrink-0" style={{ background: "#0A2FA6", color: "#fff" }}>
@@ -164,7 +181,7 @@ export function PublicLayout() {
                     { label: "Hubungi", path: "/hubungi" },
                   ].map((l) => (
                     <li key={l.path}>
-                      <button onClick={() => navigate(l.path)} className="text-sm text-[#6B6A66] hover:text-[#0A2FA6] transition-colors">{l.label}</button>
+                      <button onClick={() => navigate(l.path)} className="text-sm text-[#6B6A66] hover:text-[#0A2FA6] transition-colors text-left max-md:py-1.5">{l.label}</button>
                     </li>
                   ))}
                 </ul>
@@ -178,7 +195,7 @@ export function PublicLayout() {
                     { label: "Log Masuk Pentadbir", path: "/login" },
                   ].map((l) => (
                     <li key={l.path}>
-                      <button onClick={() => navigate(l.path)} className="text-sm text-[#6B6A66] hover:text-[#0A2FA6] transition-colors">{l.label}</button>
+                      <button onClick={() => navigate(l.path)} className="text-sm text-[#6B6A66] hover:text-[#0A2FA6] transition-colors text-left max-md:py-1.5">{l.label}</button>
                     </li>
                   ))}
                 </ul>
@@ -203,8 +220,8 @@ export function PublicLayout() {
             </div>
           </div>
 
-          <div className="mt-14 pt-6 flex flex-col md:flex-row items-center justify-between gap-3" style={{ borderTop: "1px solid var(--paper-line)" }}>
-            <p className="text-xs text-[#9A988F]">© 2025 Sistem e-Prihatin UTHM — Hak Cipta Terpelihara.</p>
+          <div className="mt-10 md:mt-14 pt-6 flex flex-col md:flex-row items-center text-center justify-between gap-3" style={{ borderTop: "1px solid var(--paper-line)" }}>
+            <p className="text-xs text-[#9A988F]">© 2025 Sistem i-Share UTHM — Hak Cipta Terpelihara.</p>
             <p className="text-[10px] uppercase tracking-widest text-[#B4B2AD]">Pejabat Hal Ehwal Pelajar UTHM</p>
           </div>
         </div>

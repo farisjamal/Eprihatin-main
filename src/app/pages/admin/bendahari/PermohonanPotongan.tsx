@@ -4,6 +4,7 @@ import { SALARY_DEDUCTIONS, SalaryDeduction } from "../../../data/mockData";
 import { StatusBadge } from "../../../components/shared/StatusBadge";
 import { Modal } from "../../../components/shared/Modal";
 import { Breadcrumb } from "../../../components/shared/Breadcrumb";
+import { ResponsiveTable } from "../../../components/shared/ResponsiveTable";
 
 
 
@@ -56,7 +57,7 @@ export default function PermohonanPotongan() {
         </div>
       )}
 
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-[#0F172A]">Senarai Permohonan Potongan Gaji</h1>
           <p className="text-[#64748B] text-sm mt-0.5">{filtered.length} permohonan</p>
@@ -98,55 +99,53 @@ export default function PermohonanPotongan() {
 
       {/* Table */}
       <div className="glass-panel" style={{ overflow: "hidden" }}>
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr style={{ background: "rgba(77,159,255,0.06)" }}>
-                {["Bil", "Tarikh", "No. Pekerja", "Nama Staf", "Tabung", "Amaun/Bulan", "Tempoh", "Status", "Tindakan"].map((h) => (
-                  <th key={h} className="px-4 py-3 text-left text-xs whitespace-nowrap uppercase tracking-wide" style={{ color: "#64748B", fontWeight: 600 }}>{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {filtered.map((d, i) => (
-                <tr
-                  key={d.id}
-                  className="transition-colors"
-                  style={{
-                    borderTop: "1px solid #E2E8F0",
-                    background: i % 2 === 1 ? "#FAFAFA" : "white",
-                  }}
-                  onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "#F0F7FF")}
-                  onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = i % 2 === 1 ? "#FAFAFA" : "white")}
-                >
-                  <td className="px-4 py-3 text-xs text-[#64748B]">{i + 1}</td>
-                  <td className="px-4 py-3 text-xs text-[#64748B] whitespace-nowrap">{d.tarikhPermohonan}</td>
-                  <td className="px-4 py-3 text-xs font-mono text-[#0A2FA6]">{d.noPerkerja}</td>
-                  <td className="px-4 py-3 text-xs font-medium text-[#0F172A]">{d.namaStaf}</td>
-                  <td className="px-4 py-3 text-xs text-[#64748B] max-w-[160px]"><p className="truncate">{d.tabung}</p></td>
-                  <td className="px-4 py-3 text-xs font-semibold">RM {d.amaunSebulan}</td>
-                  <td className="px-4 py-3 text-xs text-[#64748B] whitespace-nowrap">{d.tempoh}</td>
-                  <td className="px-4 py-3"><StatusBadge status={d.status} /></td>
-                  <td className="px-4 py-3">
-                    <button
-                      onClick={() => { setSelectedApp(d); setPerluPindaan(false); setShowGagalInput(false); setPindaanData({ tarikhMula: d.tarikhMula, amaunSebulan: d.amaunSebulan.toString() }); }}
-                      className="inline-flex items-center gap-1 h-7 px-2.5 text-xs rounded-lg transition-all"
-                      style={{
-                        background: "rgba(77,159,255,0.10)",
-                        border: "1px solid rgba(77,159,255,0.35)",
-                        color: "#0A2FA6",
-                        fontWeight: 600,
-                      }}
-                    >
-                      <Eye className="w-3 h-3" />
-                      Semak
-                    </button>
-                  </td>
-                </tr>
+        <ResponsiveTable>
+          <thead>
+            <tr style={{ background: "rgba(77,159,255,0.06)" }}>
+              {["Bil", "Tarikh", "No. Pekerja", "Nama Staf", "Tabung", "Amaun/Bulan", "Tempoh", "Status", "Tindakan"].map((h) => (
+                <th key={h} className="px-4 py-3 text-left text-xs whitespace-nowrap uppercase tracking-wide" style={{ color: "#64748B", fontWeight: 600 }}>{h}</th>
               ))}
-            </tbody>
-          </table>
-        </div>
+            </tr>
+          </thead>
+          <tbody>
+            {filtered.map((d, i) => (
+              <tr
+                key={d.id}
+                className="transition-colors"
+                style={{
+                  borderTop: "1px solid #E2E8F0",
+                  background: i % 2 === 1 ? "#FAFAFA" : "white",
+                }}
+                onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "#F0F7FF")}
+                onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = i % 2 === 1 ? "#FAFAFA" : "white")}
+              >
+                <td className="px-4 py-3 text-xs text-[#64748B]">{i + 1}</td>
+                <td className="px-4 py-3 text-xs text-[#64748B] whitespace-nowrap">{d.tarikhPermohonan}</td>
+                <td className="px-4 py-3 text-xs font-mono text-[#0A2FA6]">{d.noPerkerja}</td>
+                <td className="px-4 py-3 text-xs font-medium text-[#0F172A]">{d.namaStaf}</td>
+                <td className="px-4 py-3 text-xs text-[#64748B] max-w-[160px]"><p className="truncate">{d.tabung}</p></td>
+                <td className="px-4 py-3 text-xs font-semibold">RM {d.amaunSebulan}</td>
+                <td className="px-4 py-3 text-xs text-[#64748B] whitespace-nowrap">{d.tempoh}</td>
+                <td className="px-4 py-3"><StatusBadge status={d.status} /></td>
+                <td className="px-4 py-3">
+                  <button
+                    onClick={() => { setSelectedApp(d); setPerluPindaan(false); setShowGagalInput(false); setPindaanData({ tarikhMula: d.tarikhMula, amaunSebulan: d.amaunSebulan.toString() }); }}
+                    className="inline-flex items-center gap-1 h-7 px-2.5 text-xs rounded-lg transition-all"
+                    style={{
+                      background: "rgba(77,159,255,0.10)",
+                      border: "1px solid rgba(77,159,255,0.35)",
+                      color: "#0A2FA6",
+                      fontWeight: 600,
+                    }}
+                  >
+                    <Eye className="w-3 h-3" />
+                    Semak
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </ResponsiveTable>
       </div>
 
       {/* Review Modal */}

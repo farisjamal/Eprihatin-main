@@ -5,6 +5,7 @@ import { WELFARE_PRODUCTS, WelfareProduct } from "../../data/mockData";
 import { StatusBadge } from "../../components/shared/StatusBadge";
 import { Modal } from "../../components/shared/Modal";
 import { Breadcrumb } from "../../components/shared/Breadcrumb";
+import { ResponsiveTable } from "../../components/shared/ResponsiveTable";
 
 const PRODUK_LABEL: Record<string, string> = {
   PHEP: "Dana Wang Ihsan",
@@ -102,7 +103,7 @@ export default function AdminProdukKebajikan() {
     <div className="space-y-5">
       <Breadcrumb items={[{ label: "Dashboard" }, { label: "Produk Kebajikan" }]} />
 
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-[#0F172A]">Produk Kebajikan</h1>
           <p className="text-[#64748B] text-sm mt-0.5">{PRODUK_LABEL[ptj] || ""} — {products.length} produk</p>
@@ -138,76 +139,74 @@ export default function AdminProdukKebajikan() {
 
       {/* Table */}
       <div className="glass-panel" style={{ overflow: "hidden" }}>
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr style={{ background: "rgba(77,159,255,0.06)" }}>
-                {["Bil", "Nama Produk", "Penerangan", "Jumlah Disumbang (RM)", "Penyumbang", "Status", "Tindakan"].map((h) => (
-                  <th key={h} className="px-4 py-3 text-left text-xs whitespace-nowrap uppercase tracking-wide" style={{ color: "#64748B", fontWeight: 600 }}>{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {displayed.map((p, i) => (
-                <tr
-                  key={p.id}
-                  className="transition-colors"
-                  style={{
-                    borderTop: "1px solid #E2E8F0",
-                    background: i % 2 === 1 ? "#FAFAFA" : "white",
-                  }}
-                  onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "#F0F7FF")}
-                  onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = i % 2 === 1 ? "#FAFAFA" : "white")}
-                >
-                  <td className="px-4 py-3 text-xs text-[#64748B]">{i + 1}</td>
-                  <td className="px-4 py-3">
-                    <div className="flex items-center gap-2">
-                      <span className="text-lg">{p.ikon}</span>
-                      <p className="text-xs font-semibold text-[#0F172A]">{p.nama}</p>
-                    </div>
-                  </td>
-                  <td className="px-4 py-3 text-xs text-[#64748B] max-w-[220px]">
-                    <p className="line-clamp-2">{p.penerangan}</p>
-                  </td>
-                  <td className="px-4 py-3 text-xs font-semibold text-[#0A2FA6] whitespace-nowrap">{formatRM(p.jumlahTerkumpul)}</td>
-                  <td className="px-4 py-3 text-xs text-[#0F172A]">{p.bilanganPenyumbang.toLocaleString()}</td>
-                  <td className="px-4 py-3">
-                    <StatusBadge status={p.status} />
-                  </td>
-                  <td className="px-4 py-3">
-                    <div className="flex items-center gap-1">
-                      <button
-                        onClick={() => openEdit(p)}
-                        className="inline-flex items-center gap-1 h-7 px-2.5 text-xs rounded-lg transition-all"
-                        style={{
-                          background: "rgba(77,159,255,0.1)",
-                          border: "1px solid rgba(77,159,255,0.35)",
-                          color: "#0A2FA6",
-                          fontWeight: 600,
-                        }}
-                      >
-                        <Edit2 className="w-3 h-3" />
-                        Edit
-                      </button>
-                      <button
-                        onClick={() => toggleStatus(p.id)}
-                        className="inline-flex items-center gap-1 h-7 px-2.5 text-xs rounded-lg transition-all"
-                        style={
-                          p.status === "Aktif"
-                            ? { background: "rgba(220,38,38,0.08)", border: "1px solid rgba(220,38,38,0.25)", color: "#DC2626", fontWeight: 600 }
-                            : { background: "rgba(22,163,74,0.08)", border: "1px solid rgba(22,163,74,0.25)", color: "#16A34A", fontWeight: 600 }
-                        }
-                      >
-                        <PowerOff className="w-3 h-3" />
-                        {p.status === "Aktif" ? "Nyahaktif" : "Aktifkan"}
-                      </button>
-                    </div>
-                  </td>
-                </tr>
+        <ResponsiveTable>
+          <thead>
+            <tr style={{ background: "rgba(77,159,255,0.06)" }}>
+              {["Bil", "Nama Produk", "Penerangan", "Jumlah Disumbang (RM)", "Penyumbang", "Status", "Tindakan"].map((h) => (
+                <th key={h} className="px-4 py-3 text-left text-xs whitespace-nowrap uppercase tracking-wide" style={{ color: "#64748B", fontWeight: 600 }}>{h}</th>
               ))}
-            </tbody>
-          </table>
-        </div>
+            </tr>
+          </thead>
+          <tbody>
+            {displayed.map((p, i) => (
+              <tr
+                key={p.id}
+                className="transition-colors"
+                style={{
+                  borderTop: "1px solid #E2E8F0",
+                  background: i % 2 === 1 ? "#FAFAFA" : "white",
+                }}
+                onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "#F0F7FF")}
+                onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = i % 2 === 1 ? "#FAFAFA" : "white")}
+              >
+                <td className="px-4 py-3 text-xs text-[#64748B]">{i + 1}</td>
+                <td className="px-4 py-3">
+                  <div className="flex items-center gap-2">
+                    <span className="text-lg">{p.ikon}</span>
+                    <p className="text-xs font-semibold text-[#0F172A]">{p.nama}</p>
+                  </div>
+                </td>
+                <td className="px-4 py-3 text-xs text-[#64748B] max-w-[220px]">
+                  <p className="line-clamp-2">{p.penerangan}</p>
+                </td>
+                <td className="px-4 py-3 text-xs font-semibold text-[#0A2FA6] whitespace-nowrap">{formatRM(p.jumlahTerkumpul)}</td>
+                <td className="px-4 py-3 text-xs text-[#0F172A]">{p.bilanganPenyumbang.toLocaleString()}</td>
+                <td className="px-4 py-3">
+                  <StatusBadge status={p.status} />
+                </td>
+                <td className="px-4 py-3">
+                  <div className="flex items-center gap-1">
+                    <button
+                      onClick={() => openEdit(p)}
+                      className="inline-flex items-center gap-1 h-7 px-2.5 text-xs rounded-lg transition-all"
+                      style={{
+                        background: "rgba(77,159,255,0.1)",
+                        border: "1px solid rgba(77,159,255,0.35)",
+                        color: "#0A2FA6",
+                        fontWeight: 600,
+                      }}
+                    >
+                      <Edit2 className="w-3 h-3" />
+                      Edit
+                    </button>
+                    <button
+                      onClick={() => toggleStatus(p.id)}
+                      className="inline-flex items-center gap-1 h-7 px-2.5 text-xs rounded-lg transition-all"
+                      style={
+                        p.status === "Aktif"
+                          ? { background: "rgba(220,38,38,0.08)", border: "1px solid rgba(220,38,38,0.25)", color: "#DC2626", fontWeight: 600 }
+                          : { background: "rgba(22,163,74,0.08)", border: "1px solid rgba(22,163,74,0.25)", color: "#16A34A", fontWeight: 600 }
+                      }
+                    >
+                      <PowerOff className="w-3 h-3" />
+                      {p.status === "Aktif" ? "Nyahaktif" : "Aktifkan"}
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </ResponsiveTable>
       </div>
 
       {/* Modal */}

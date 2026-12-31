@@ -5,6 +5,7 @@ import { DONATIONS } from "../../data/mockData";
 import { StatusBadge } from "../../components/shared/StatusBadge";
 import { Modal } from "../../components/shared/Modal";
 import { Breadcrumb } from "../../components/shared/Breadcrumb";
+import { ResponsiveTable } from "../../components/shared/ResponsiveTable";
 
 
 
@@ -52,7 +53,7 @@ export default function SenaraySumbangan() {
   return (
     <div className="space-y-5">
       <Breadcrumb items={[{ label: "Dashboard" }, { label: "Senarai Sumbangan" }]} />
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-[#0F172A]">Senarai Sumbangan</h1>
           <p className="text-[#64748B] text-sm mt-0.5">{filtered.length} rekod | Jumlah: {formatRM(totalAmount)}</p>
@@ -108,62 +109,60 @@ export default function SenaraySumbangan() {
 
       {/* Table */}
       <div className="glass-panel" style={{ overflow: "hidden" }}>
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr style={{ background: "rgba(77,159,255,0.06)" }}>
-                {["Tarikh", "No. Rujukan", "Nama Penyumbang", "Produk", "Jumlah (RM)", "Kaedah", "Status", "Tindakan"].map((h) => (
-                  <th key={h} className="px-4 py-3 text-left text-xs whitespace-nowrap uppercase tracking-wide" style={{ color: "#64748B", fontWeight: 600 }}>{h}</th>
-                ))}
+        <ResponsiveTable>
+          <thead>
+            <tr style={{ background: "rgba(77,159,255,0.06)" }}>
+              {["Tarikh", "No. Rujukan", "Nama Penyumbang", "Produk", "Jumlah (RM)", "Kaedah", "Status", "Tindakan"].map((h) => (
+                <th key={h} className="px-4 py-3 text-left text-xs whitespace-nowrap uppercase tracking-wide" style={{ color: "#64748B", fontWeight: 600 }}>{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {paginated.length === 0 ? (
+              <tr>
+                <td colSpan={8} className="text-center py-10 text-[#64748B] text-sm">Tiada rekod dijumpai.</td>
               </tr>
-            </thead>
-            <tbody>
-              {paginated.length === 0 ? (
-                <tr>
-                  <td colSpan={8} className="text-center py-10 text-[#64748B] text-sm">Tiada rekod dijumpai.</td>
+            ) : (
+              paginated.map((d, i) => (
+                <tr
+                  key={d.id}
+                  className="transition-colors"
+                  style={{
+                    borderTop: "1px solid #E2E8F0",
+                    background: i % 2 === 1 ? "#FAFAFA" : "white",
+                  }}
+                  onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "#F0F7FF")}
+                  onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = i % 2 === 1 ? "#FAFAFA" : "white")}
+                >
+                  <td className="px-4 py-3 text-xs text-[#64748B] whitespace-nowrap">{d.tarikhMasa}</td>
+                  <td className="px-4 py-3 text-xs font-mono text-[#0A2FA6] font-medium">{d.noRujukan}</td>
+                  <td className="px-4 py-3 text-xs font-medium text-[#0F172A]">{d.namaPenyumbang}</td>
+                  <td className="px-4 py-3 text-xs text-[#64748B] max-w-[160px]">
+                    <p className="truncate">{d.produk}</p>
+                  </td>
+                  <td className="px-4 py-3 text-xs font-semibold text-[#0F172A] whitespace-nowrap">{formatRM(d.jumlah)}</td>
+                  <td className="px-4 py-3 text-xs text-[#64748B] whitespace-nowrap">{d.kaedahBayaran}</td>
+                  <td className="px-4 py-3"><StatusBadge status={d.status} /></td>
+                  <td className="px-4 py-3">
+                    <button
+                      onClick={() => setSelectedDonation(d)}
+                      className="inline-flex items-center gap-1 h-7 px-2.5 text-xs rounded-lg transition-all"
+                      style={{
+                        background: "rgba(77,159,255,0.10)",
+                        border: "1px solid rgba(77,159,255,0.35)",
+                        color: "#0A2FA6",
+                        fontWeight: 600,
+                      }}
+                    >
+                      <Eye className="w-3 h-3" />
+                      Lihat
+                    </button>
+                  </td>
                 </tr>
-              ) : (
-                paginated.map((d, i) => (
-                  <tr
-                    key={d.id}
-                    className="transition-colors"
-                    style={{
-                      borderTop: "1px solid #E2E8F0",
-                      background: i % 2 === 1 ? "#FAFAFA" : "white",
-                    }}
-                    onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "#F0F7FF")}
-                    onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = i % 2 === 1 ? "#FAFAFA" : "white")}
-                  >
-                    <td className="px-4 py-3 text-xs text-[#64748B] whitespace-nowrap">{d.tarikhMasa}</td>
-                    <td className="px-4 py-3 text-xs font-mono text-[#0A2FA6] font-medium">{d.noRujukan}</td>
-                    <td className="px-4 py-3 text-xs font-medium text-[#0F172A]">{d.namaPenyumbang}</td>
-                    <td className="px-4 py-3 text-xs text-[#64748B] max-w-[160px]">
-                      <p className="truncate">{d.produk}</p>
-                    </td>
-                    <td className="px-4 py-3 text-xs font-semibold text-[#0F172A] whitespace-nowrap">{formatRM(d.jumlah)}</td>
-                    <td className="px-4 py-3 text-xs text-[#64748B] whitespace-nowrap">{d.kaedahBayaran}</td>
-                    <td className="px-4 py-3"><StatusBadge status={d.status} /></td>
-                    <td className="px-4 py-3">
-                      <button
-                        onClick={() => setSelectedDonation(d)}
-                        className="inline-flex items-center gap-1 h-7 px-2.5 text-xs rounded-lg transition-all"
-                        style={{
-                          background: "rgba(77,159,255,0.10)",
-                          border: "1px solid rgba(77,159,255,0.35)",
-                          color: "#0A2FA6",
-                          fontWeight: 600,
-                        }}
-                      >
-                        <Eye className="w-3 h-3" />
-                        Lihat
-                      </button>
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
+              ))
+            )}
+          </tbody>
+        </ResponsiveTable>
 
         {/* Pagination */}
         {totalPages > 1 && (

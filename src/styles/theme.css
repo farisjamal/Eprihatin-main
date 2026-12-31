@@ -121,7 +121,7 @@
   body {
     @apply bg-background text-foreground;
     font-family: 'Inter', system-ui, sans-serif;
-    min-width: 1280px;
+    overflow-wrap: break-word;
   }
 
   html {
@@ -692,4 +692,126 @@
   to {
     transform: scale(1.08);
   }
+}
+
+/* ---- Responsive layer ------------------------------------------------
+   Kept outside @layer so these win over utilities and inline-ish resets. */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+button,
+a,
+label,
+select {
+  touch-action: manipulation;
+}
+
+.admin-sidebar {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.3s !important;
+}
+
+.menu-backdrop { animation: fade-in 0.2s ease-out; }
+.menu-panel { animation: menu-drop 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes menu-drop { from { opacity: 0; transform: translateY(-10px); } }
+@keyframes sheet-up { from { transform: translateY(100%); } }
+
+@media (max-width: 767px) {
+  /* iOS Safari zooms the page when a focused field is under 16px */
+  input:not([type="radio"]):not([type="checkbox"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  .mobile-bar {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--paper-line);
+  }
+
+  /* Edge-to-edge horizontal swiping for tabs and cards */
+  .swipe-row {
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 1.25rem;
+    scrollbar-width: none;
+  }
+  .swipe-row::-webkit-scrollbar { display: none; }
+  .swipe-row > * { scroll-snap-align: start; }
+
+  /* Table rows become labelled cards */
+  .responsive-table,
+  .responsive-table tbody,
+  .responsive-table tr {
+    display: block;
+  }
+  .responsive-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .responsive-table tr { padding: 10px 0; }
+  .responsive-table td {
+    display: grid;
+    grid-template-columns: minmax(6.5rem, 38%) minmax(0, 1fr);
+    align-items: center;
+    column-gap: 12px;
+    max-width: none;
+    padding: 5px 16px;
+    font-size: 13px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .responsive-table td::before {
+    content: attr(data-label);
+    grid-column: 1;
+    align-self: start;
+    color: #64748B;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.6;
+    overflow-wrap: normal;
+  }
+  .responsive-table td > * {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .responsive-table td .truncate { white-space: normal; }
+  .responsive-table td > div { flex-wrap: wrap; }
+  .responsive-table td[colspan] { display: block; }
+  .responsive-table td[colspan]::before { content: none; }
+  .responsive-table td button {
+    height: 40px;
+    padding-inline: 14px;
+  }
+
+  .modal-footer button { min-height: 44px; }
+}
+
+@media (max-width: 639px) {
+  /* Modals slide up from the bottom edge, within thumb reach */
+  .modal-sheet {
+    border-radius: 20px 20px 0 0 !important;
+    padding-bottom: env(safe-area-inset-bottom);
+    animation: sheet-up 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-sidebar { transition: none !important; }
+  .menu-backdrop,
+  .menu-panel,
+  .modal-sheet { animation: none; }
 }

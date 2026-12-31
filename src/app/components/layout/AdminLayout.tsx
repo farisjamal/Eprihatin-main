@@ -1,11 +1,14 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useNavigate, useLocation, Outlet, Navigate } from "react-router";
 import {
   LayoutDashboard, Gift, DollarSign, BarChart2, Printer,
   Users, Settings, FileText, CheckSquare, RefreshCw,
-  TrendingUp, LogOut, Bell, Menu
+  TrendingUp, LogOut, Bell, Menu, X
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
+import { useMediaQuery } from "../../hooks/useMediaQuery";
+import { useOverlay } from "../../hooks/useOverlay";
+import { PageScroll } from "../shared/PageScroll";
 import { PTJ_CONFIGS, NOTIFICATIONS, PtjType } from "../../data/mockData";
 
 interface NavItem {
@@ -80,7 +83,29 @@ export function AdminLayout() {
   const navigate = useNavigate();
   const location = useLocation();
   const [notifOpen, setNotifOpen] = useState(false);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const notifRef = useRef<HTMLDivElement>(null);
+
+  // Docked beside the content on desktop; a slide-in drawer below that.
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
+  const [sidebarOpen, setSidebarOpen] = useState(isDesktop);
+  useEffect(() => setSidebarOpen(isDesktop), [isDesktop]);
+
+  useOverlay(sidebarOpen && !isDesktop, () => setSidebarOpen(false));
+
+  // Dismiss notifications when tapping anywhere else.
+  useEffect(() => {
+    if (!notifOpen) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (!notifRef.current?.contains(e.target as Node)) setNotifOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [notifOpen]);
+
+  const goTo = (path: string) => {
+    navigate(path);
+    if (!isDesktop) setSidebarOpen(false);
+  };
 
   if (!currentAdmin) {
     return <Navigate to="/login" replace />;
@@ -107,10 +132,12 @@ export function AdminLayout() {
       className="min-h-screen flex spatial-ui"
       style={{ fontFamily: "'Inter', system-ui, sans-serif", background: "var(--surface)" }}
     >
+      <PageScroll />
+
       {/* Sidebar */}
       <aside
-        className={`fixed top-0 left-0 h-full z-30 flex flex-col transition-all duration-300 glass-panel ${sidebarOpen ? "w-60" : "w-0 overflow-hidden"
-          }`}
+        id="admin-sidebar"
+        className={`admin-sidebar fixed top-0 left-0 h-dvh z-30 flex flex-col glass-panel w-[17.5rem] max-w-[85vw] lg:w-60 ${sidebarOpen ? "translate-x-0" : "-translate-x-full invisible"}`}
         style={{ borderRadius: 0, borderTop: "none", borderBottom: "none", borderLeft: "none" }}
       >
         {/* Logo Section */}
@@ -118,8 +145,15 @@ export function AdminLayout() {
           className="px-4 py-5 flex-shrink-0"
           style={{ borderBottom: "1px solid rgba(226,232,240,0.6)" }}
         >
-          <div className="mb-4">
-            <span className="font-display text-[#0F172A] text-lg font-semibold block leading-none">e-Prihatin</span>
+          <div className="mb-4 relative">
+            <button
+              onClick={() => setSidebarOpen(false)}
+              aria-label="Tutup menu"
+              className="lg:hidden absolute -top-3 -right-2 w-11 h-11 flex items-center justify-center text-[#64748B]"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <span className="font-display text-[#0F172A] text-lg font-semibold block leading-none">i-Share</span>
             <span className="eyebrow text-[#94A3B8] block mt-1.5" style={{ letterSpacing: "0.24em", fontSize: "9px" }}>
               Sistem Kebajikan UTHM
             </span>
@@ -143,8 +177,9 @@ export function AdminLayout() {
             return (
               <button
                 key={item.path}
-                onClick={() => navigate(item.path)}
-                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-all relative"
+                onClick={() => goTo(item.path)}
+                aria-current={isActive ? "page" : undefined}
+                className="w-full flex items-center gap-3 px-3 py-3 lg:py-2.5 rounded-lg text-sm transition-all relative"
                 style={{
                   background: isActive ? "rgba(10,47,166,0.10)" : "transparent",
                   color: isActive ? "var(--primary)" : "var(--foreground)",
@@ -188,17 +223,19 @@ export function AdminLayout() {
 
       {/* Main area */}
       <div
-        className={`flex-1 flex flex-col min-h-screen transition-all duration-300 ${sidebarOpen ? "ml-60" : "ml-0"}`}
+        className={`flex-1 min-w-0 flex flex-col min-h-screen transition-all duration-300 ${sidebarOpen ? "lg:ml-60" : "ml-0"}`}
       >
         {/* Top Header */}
         <header
-          className="h-16 flex items-center px-5 gap-4 sticky top-0 z-20 glass-panel"
+          className="h-16 flex items-center px-4 md:px-5 gap-2 md:gap-4 sticky top-0 z-20 glass-panel"
           style={{ borderRadius: 0, borderTop: "none", borderLeft: "none", borderRight: "none" }}
         >
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
             aria-label={sidebarOpen ? "Tutup sidebar" : "Buka sidebar"}
-            className="transition-colors"
+            aria-expanded={sidebarOpen}
+            aria-controls="admin-sidebar"
+            className="w-11 h-11 -ml-2 flex items-center justify-center flex-shrink-0 transition-colors"
             style={{ color: "#64748B" }}
             onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "#0A2FA6")}
             onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "#64748B")}
@@ -206,18 +243,20 @@ export function AdminLayout() {
             <Menu className="w-5 h-5" />
           </button>
 
-          <span className="font-display font-semibold text-[#0F172A] text-base">Sistem e-Prihatin</span>
+          <span className="font-display font-semibold text-[#0F172A] text-base truncate">Sistem i-Share</span>
 
-          <div className="h-5 w-px" style={{ background: "#E2E8F0" }} />
+          <div className="h-5 w-px hidden sm:block" style={{ background: "#E2E8F0" }} />
           <span className="eyebrow text-[#94A3B8] hidden sm:block">{ptjConfig.label}</span>
 
           <div className="flex-1" />
 
           {/* Notifications */}
-          <div className="relative">
+          <div className="relative" ref={notifRef}>
             <button
               onClick={() => setNotifOpen(!notifOpen)}
-              className="relative w-9 h-9 flex items-center justify-center rounded-lg transition-colors"
+              aria-label="Notifikasi"
+              aria-expanded={notifOpen}
+              className="relative w-11 h-11 md:w-9 md:h-9 flex items-center justify-center rounded-lg transition-colors"
               style={{ color: "#64748B" }}
               onMouseEnter={(e) => {
                 (e.currentTarget as HTMLElement).style.background = "rgba(10,47,166,0.06)";
@@ -238,7 +277,7 @@ export function AdminLayout() {
 
             {notifOpen && (
               <div
-                className="absolute right-0 top-11 w-80 z-50 rounded-xl overflow-hidden glass-panel"
+                className="fixed left-3 right-3 top-[4.5rem] sm:absolute sm:left-auto sm:right-0 sm:top-11 sm:w-80 z-50 rounded-xl overflow-hidden glass-panel"
               >
                 <div
                   className="px-4 py-3 flex items-center justify-between"
@@ -247,7 +286,7 @@ export function AdminLayout() {
                   <span className="font-semibold text-sm text-[#0F172A]">Notifikasi</span>
                   <button className="text-xs text-[#0A2FA6] hover:underline">Tandai semua dibaca</button>
                 </div>
-                <div className="max-h-72 overflow-y-auto">
+                <div className="max-h-[60dvh] sm:max-h-72 overflow-y-auto">
                   {NOTIFICATIONS.map((n) => (
                     <div
                       key={n.id}
@@ -285,16 +324,16 @@ export function AdminLayout() {
         </header>
 
         {/* Page Content */}
-        <main className="flex-1 p-6">
+        <main className="flex-1 min-w-0 px-4 py-5 md:p-6">
           <Outlet />
         </main>
       </div>
 
-      {/* Overlay for mobile */}
+      {/* Tap-away backdrop behind the drawer */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-20 md:hidden"
-          style={{ background: "rgba(15,23,42,0.2)" }}
+          className="fixed inset-0 z-20 lg:hidden menu-backdrop"
+          style={{ background: "rgba(15,23,42,0.45)" }}
           onClick={() => setSidebarOpen(false)}
         />
       )}

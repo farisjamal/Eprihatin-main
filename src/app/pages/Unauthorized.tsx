@@ -43,7 +43,7 @@ export default function Unauthorized() {
           Kembali ke Dashboard Saya
         </button>
         <p className="text-xs text-[#6B7280] mt-8">
-          Sistem e-Prihatin UTHM — Universiti Tun Hussein Onn Malaysia
+          Sistem i-Share UTHM — Universiti Tun Hussein Onn Malaysia
         </p>
       </div>
     </div>

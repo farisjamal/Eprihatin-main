@@ -125,10 +125,10 @@ function ProcessTimeline() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="py-24 md:py-28" style={{ background: "var(--ink)" }}>
+    <section ref={sectionRef} className="py-16 md:py-28" style={{ background: "var(--ink)" }}>
       <div className="max-w-6xl mx-auto px-6">
         <Reveal>
-          <h2 className="border-b-0 pb-0 mb-16 text-center font-display font-semibold tracking-tight leading-[1.1] text-[32px] md:text-[48px] text-white">
+          <h2 className="border-b-0 pb-0 mb-6 md:mb-16 text-center font-display font-semibold tracking-tight leading-[1.1] text-[30px] md:text-[48px] text-white">
             Proses di Sebalik
             <br />
             Sumbangan Anda
@@ -149,7 +149,7 @@ function ProcessTimeline() {
             {PROCESS.map((step, i) => {
               const on = i < active;
               return (
-                <div key={step.no} className="relative min-h-screen py-16 md:py-0 grid gap-6 md:gap-10 md:grid-cols-[260px_minmax(0,1fr)] lg:grid-cols-[260px_minmax(0,1.05fr)_minmax(0,0.95fr)] items-center content-center">
+                <div key={step.no} className="relative md:min-h-screen py-8 md:py-0 grid gap-5 md:gap-10 md:grid-cols-[260px_minmax(0,1fr)] lg:grid-cols-[260px_minmax(0,1.05fr)_minmax(0,0.95fr)] items-center content-center">
                   {/* rail pill label */}
                   <div ref={(el) => { nodeRefs.current[i] = el; }} className="flex items-center gap-3">
                     <div
@@ -180,7 +180,7 @@ function ProcessTimeline() {
 
                   {/* representative image */}
                   <div
-                    className="rounded-[28px] overflow-hidden h-[46vh] md:h-[70vh]"
+                    className="ml-14 md:ml-0 rounded-[20px] md:rounded-[28px] overflow-hidden h-52 sm:h-72 md:h-[70vh]"
                     style={{
                       opacity: on ? 1 : 0.4,
                       transform: on ? "scale(1)" : "scale(0.94)",
@@ -200,6 +200,7 @@ function ProcessTimeline() {
 
                   {/* text */}
                   <div
+                    className="ml-14 md:ml-0 md:col-start-2 lg:col-start-auto"
                     style={{
                       opacity: on ? 1 : 0.45,
                       transform: on ? "translateY(0)" : "translateY(10px)",
@@ -207,7 +208,7 @@ function ProcessTimeline() {
                     }}
                   >
                     <span className="text-xs font-semibold uppercase tracking-widest text-[#8FB0FF]">Langkah {step.no}</span>
-                    <h3 className="font-display font-semibold text-white text-3xl md:text-[40px] mt-2 mb-4 leading-[1.1]">{step.title}</h3>
+                    <h3 className="font-display font-semibold text-white text-2xl md:text-[40px] mt-2 mb-2 md:mb-4 leading-[1.1]">{step.title}</h3>
                     <p className="text-[15px] md:text-base text-white/60 leading-relaxed max-w-md">{step.desc}</p>
                   </div>
                 </div>
@@ -235,7 +236,7 @@ export default function LandingPage() {
   return (
     <div style={{ background: "var(--background)" }}>
       {/* ============ HERO — full-bleed photo, overlaid headline ============ */}
-      <section className="relative min-h-screen flex flex-col justify-end overflow-hidden">
+      <section className="relative min-h-svh flex flex-col justify-end overflow-hidden">
         <div
           className="absolute inset-0"
           style={{
@@ -249,22 +250,22 @@ export default function LandingPage() {
           style={{ background: "linear-gradient(180deg, rgba(6,15,51,0.35) 0%, rgba(6,15,51,0.05) 35%, rgba(6,15,51,0.75) 100%)" }}
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-6 pb-16 lg:pb-24">
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10">
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-5 md:px-6 pt-24 pb-10 md:pb-16 lg:pb-24">
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 md:gap-10">
             <div className="max-w-3xl">
-              <span className="animate-hero-item hero-delay-1 inline-flex items-center gap-2 px-4 py-2 rounded-full mb-7 text-white text-xs font-semibold tracking-wide"
+              <span className="animate-hero-item hero-delay-1 inline-flex items-center gap-2 px-4 py-2 rounded-full mb-5 md:mb-7 text-white text-xs font-semibold tracking-wide"
                 style={{ background: "rgba(255,255,255,0.14)", border: "1px solid rgba(255,255,255,0.25)", backdropFilter: "blur(8px)" }}>
                 <Heart className="w-3.5 h-3.5" fill="currentColor" />
                 Platform Kebajikan Rasmi UTHM
               </span>
-              <h1 className="animate-hero-item hero-delay-2 text-white font-display font-semibold leading-[1.02] tracking-tight text-[52px] md:text-[76px] lg:text-[88px]">
+              <h1 className="animate-hero-item hero-delay-2 text-white font-display font-semibold leading-[1.02] tracking-tight text-[clamp(26px,8.8vw,52px)] md:text-[76px] lg:text-[88px]">
                 Memberi bantuan,
                 <br />
                 membina harapan
               </h1>
               <button
                 onClick={() => navigate("/perkhidmatan")}
-                className="animate-hero-item hero-delay-3 group mt-9 inline-flex items-center gap-4 pl-7 pr-2 py-2 rounded-full font-semibold text-[15px] transition-transform hover:-translate-y-0.5"
+                className="animate-hero-item hero-delay-3 group mt-7 md:mt-9 inline-flex items-center gap-4 pl-7 pr-2 py-2 rounded-full font-semibold text-[15px] transition-transform hover:-translate-y-0.5"
                 style={{ background: "#fff", color: "#17171A" }}
               >
                 Mula Menderma
@@ -282,15 +283,15 @@ export default function LandingPage() {
       </section>
 
       {/* ============ MISSION — two-tone heading + pillars ============ */}
-      <section className="py-24 md:py-32" style={{ background: "var(--background)" }}>
+      <section className="py-16 md:py-32" style={{ background: "var(--background)" }}>
         <div className="max-w-5xl mx-auto px-6 text-center">
           <ScrollRevealText
             text="Kami komited memperkasa kesejahteraan pelajar, staf dan komuniti UTHM. Menyatukan setiap sumbangan menjadi bantuan yang nyata dan telus."
-            className="border-b-0 pb-0 mb-0 font-display font-semibold tracking-tight leading-[1.12] text-[32px] md:text-[46px]"
+            className="border-b-0 pb-0 mb-0 font-display font-semibold tracking-tight leading-[1.15] md:leading-[1.12] text-[26px] md:text-[46px]"
           />
 
           <Reveal>
-            <p className="mt-16 mb-10 text-sm font-semibold uppercase tracking-[0.2em] text-[#6B6A66]">
+            <p className="mt-12 md:mt-16 mb-8 md:mb-10 text-xs md:text-sm font-semibold uppercase tracking-[0.2em] text-[#6B6A66]">
               Kuasa Di Sebalik Perubahan
             </p>
           </Reveal>
@@ -307,9 +308,9 @@ export default function LandingPage() {
           </div>
 
           {/* image tiles */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-16">
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-5 mt-12 md:mt-16">
             {MISSION_TILES.map((tile, i) => (
-              <Reveal key={i} delay={i * 120} className="rounded-[20px] overflow-hidden">
+              <Reveal key={i} delay={i * 120} className="rounded-[14px] sm:rounded-[20px] overflow-hidden">
                 <img
                   src={tile}
                   alt=""
@@ -324,9 +325,9 @@ export default function LandingPage() {
 
           {/* beneficiary labels */}
           <Reveal>
-            <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-3 mt-10">
+            <div className="flex flex-wrap items-center justify-center gap-x-6 md:gap-x-10 gap-y-3 mt-8 md:mt-10">
               {MISSION_LABELS.map((label) => (
-                <span key={label} className="flex items-center gap-2 text-[#6B6A66] font-display font-medium text-lg">
+                <span key={label} className="flex items-center gap-2 text-[#6B6A66] font-display font-medium text-base md:text-lg">
                   <span className="text-[#C9C7C1]">[</span>
                   {label}
                   <span className="text-[#C9C7C1]">]</span>
@@ -338,8 +339,8 @@ export default function LandingPage() {
       </section>
 
       {/* ============ SERVICES — gray cards, blue tiles ============ */}
-      <section className="py-24" style={{ background: "var(--surface)" }}>
-        <div className="max-w-7xl mx-auto px-6">
+      <section className="py-16 md:py-24" style={{ background: "var(--surface)" }}>
+        <div className="max-w-7xl mx-auto px-5 md:px-6">
           <Reveal>
             <h2 className="border-b-0 pb-0 mb-0 text-center font-display font-semibold tracking-tight leading-[1.1] text-[32px] md:text-[48px] text-[#17171A]">
               Pilihan Bijak untuk
@@ -349,12 +350,13 @@ export default function LandingPage() {
           </Reveal>
 
           {/* PTj pill tabs */}
-          <div className="flex items-center justify-center flex-wrap gap-2.5 mt-12 mb-12">
+          <div className="swipe-row flex items-center gap-2.5 mt-8 mb-8 md:mt-12 md:mb-12 md:flex-wrap md:justify-center">
             {PTJ_TABS.map((tab) => (
               <button
                 key={tab.key}
                 onClick={() => setActiveTab(tab.key)}
-                className="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all"
+                aria-pressed={activeTab === tab.key}
+                className="flex items-center gap-2 px-5 h-11 flex-shrink-0 rounded-full text-sm font-semibold transition-all"
                 style={
                   activeTab === tab.key
                     ? { background: "#0A2FA6", color: "white" }
@@ -376,10 +378,10 @@ export default function LandingPage() {
                 <Reveal key={product.id} delay={(idx % 3) * 100}>
                 <div
                   onClick={() => navigate(`/produk/${product.id}`)}
-                  className="group cursor-pointer p-7 rounded-[24px] transition-all hover:-translate-y-1"
+                  className="group cursor-pointer p-5 md:p-7 rounded-[24px] transition-all hover:-translate-y-1"
                   style={{ background: "#FFFFFF", border: "1px solid var(--paper-line)" }}
                 >
-                  <div className="flex items-start justify-between mb-6">
+                  <div className="flex items-start justify-between mb-4 md:mb-6">
                     <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl" style={{ background: "#0A2FA6" }}>
                       <span>{product.ikon}</span>
                     </div>
@@ -410,7 +412,7 @@ export default function LandingPage() {
             })}
           </div>
 
-          <div className="text-center mt-12">
+          <div className="text-center mt-8 md:mt-12">
             <button
               onClick={() => navigate("/perkhidmatan")}
               className="group inline-flex items-center gap-3 pl-7 pr-2 py-2 rounded-full font-semibold text-[15px] transition-transform hover:-translate-y-0.5"
@@ -429,14 +431,14 @@ export default function LandingPage() {
       <ProcessTimeline />
 
       {/* ============ STATS band ============ */}
-      <section className="py-20" style={{ background: "var(--background)" }}>
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-2 lg:grid-cols-4 gap-6">
+      <section className="py-14 md:py-20" style={{ background: "var(--background)" }}>
+        <div className="max-w-7xl mx-auto px-5 md:px-6 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-8 md:gap-6">
           {STATS.map((s, i) => (
             <Reveal key={i} delay={i * 90} className="text-center">
               <div className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4" style={{ background: "rgba(10,47,166,0.08)", color: "#0A2FA6" }}>
                 {s.icon}
               </div>
-              <p className="font-display font-semibold text-[#0A2FA6] text-3xl md:text-[38px] tracking-tight">{s.value}</p>
+              <p className="font-display font-semibold text-[#0A2FA6] text-2xl md:text-[38px] tracking-tight">{s.value}</p>
               <p className="text-xs text-[#6B6A66] uppercase tracking-wider mt-1.5">{s.label}</p>
             </Reveal>
           ))}
@@ -444,16 +446,16 @@ export default function LandingPage() {
       </section>
 
       {/* ============ TESTIMONIALS ============ */}
-      <section className="py-24" style={{ background: "var(--surface)" }}>
-        <div className="max-w-7xl mx-auto px-6">
+      <section className="py-16 md:py-24" style={{ background: "var(--surface)" }}>
+        <div className="max-w-7xl mx-auto px-5 md:px-6">
           <Reveal>
-            <h2 className="border-b-0 pb-0 mb-14 text-center font-display font-semibold tracking-tight leading-[1.1] text-[32px] md:text-[46px] text-[#17171A]">
+            <h2 className="border-b-0 pb-0 mb-8 md:mb-14 text-center font-display font-semibold tracking-tight leading-[1.1] text-[32px] md:text-[46px] text-[#17171A]">
               Apa Kata Penyumbang Kami
             </h2>
           </Reveal>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="swipe-row flex gap-4 md:grid md:grid-cols-3 md:gap-6">
             {TESTIMONIALS.map((t, i) => (
-              <Reveal key={i} delay={i * 110} className="p-8 rounded-[24px]" style={{ background: "#FFFFFF", border: "1px solid var(--paper-line)" }}>
+              <Reveal key={i} delay={i * 110} className="w-[85%] sm:w-[60%] md:w-auto flex-shrink-0 p-6 md:p-8 rounded-[24px]" style={{ background: "#FFFFFF", border: "1px solid var(--paper-line)" }}>
                 <Quote className="w-8 h-8 mb-5 text-[#0A2FA6]" fill="currentColor" />
                 <p className="text-[15px] text-[#17171A] leading-relaxed mb-7">"{t.quote}"</p>
                 <div className="flex items-center gap-3">
@@ -470,9 +472,9 @@ export default function LandingPage() {
       </section>
 
       {/* ============ FAQ — pill accordion ============ */}
-      <section className="py-24" style={{ background: "var(--background)" }}>
-        <div className="max-w-3xl mx-auto px-6">
-          <Reveal className="text-center mb-12">
+      <section className="py-16 md:py-24" style={{ background: "var(--background)" }}>
+        <div className="max-w-3xl mx-auto px-5 md:px-6">
+          <Reveal className="text-center mb-8 md:mb-12">
             <h2 className="border-b-0 pb-0 mb-6 font-display font-semibold tracking-tight leading-[1.1] text-[32px] md:text-[48px] text-[#17171A]">
               Dapatkan Kepastian
             </h2>
@@ -485,7 +487,7 @@ export default function LandingPage() {
             </button>
           </Reveal>
 
-          <div className="space-y-4">
+          <div className="space-y-3 md:space-y-4">
             {FAQS.map((f, i) => {
               const open = openFaq === i;
               return (
@@ -499,15 +501,16 @@ export default function LandingPage() {
                 >
                   <button
                     onClick={() => setOpenFaq(open ? -1 : i)}
-                    className="w-full flex items-center justify-between gap-4 px-7 py-5 text-left"
+                    aria-expanded={open}
+                    className="w-full flex items-center justify-between gap-4 px-5 md:px-7 py-4 md:py-5 text-left"
                   >
-                    <span className={`font-display font-semibold text-lg ${open ? "text-white" : "text-[#17171A]"}`}>{f.q}</span>
+                    <span className={`font-display font-semibold text-base md:text-lg ${open ? "text-white" : "text-[#17171A]"}`}>{f.q}</span>
                     <span className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 ${open ? "bg-white/15 text-white" : "text-[#0A2FA6]"}`} style={!open ? { background: "var(--surface)" } : undefined}>
                       {open ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
                     </span>
                   </button>
                   {open && (
-                    <p className="px-7 pb-6 -mt-1 text-sm text-white/70 leading-relaxed">{f.a}</p>
+                    <p className="px-5 md:px-7 pb-6 -mt-1 text-sm text-white/70 leading-relaxed">{f.a}</p>
                   )}
                 </Reveal>
               );
@@ -517,11 +520,11 @@ export default function LandingPage() {
       </section>
 
       {/* ============ CTA — photo band ============ */}
-      <section className="relative py-32 md:py-44 overflow-hidden">
+      <section className="relative py-24 md:py-44 overflow-hidden">
         <div className="absolute inset-0" style={{ backgroundImage: `url(${CAMPUS_IMAGE})`, backgroundSize: "cover", backgroundPosition: "center" }} />
         <div className="absolute inset-0" style={{ background: "rgba(6,15,51,0.55)" }} />
-        <Reveal className="relative z-10 max-w-3xl mx-auto px-6 text-center">
-          <h2 className="border-b-0 pb-0 mb-8 font-display font-semibold tracking-tight leading-[1.05] text-[38px] md:text-[60px] text-white">
+        <Reveal className="relative z-10 max-w-3xl mx-auto px-5 md:px-6 text-center">
+          <h2 className="border-b-0 pb-0 mb-8 font-display font-semibold tracking-tight leading-[1.05] text-[32px] md:text-[60px] text-white">
             Mulakan Perjalanan
             <br />
             Memberi Anda

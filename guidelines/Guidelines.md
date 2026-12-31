@@ -1,10 +1,10 @@
-# System Guidelines — Sistem e-Prihatin UTHM
+# System Guidelines — Sistem i-Share UTHM
 
 ---
 
 # General Guidelines
 
-* Desktop-only layout. Minimum width 1280px. Never design for mobile or tablet.
+* Responsive layout from 320px upward. Phones (<768px): single column, tables become labelled cards via `ResponsiveTable`, modals open as bottom sheets. Below 1024px the admin sidebar is a slide-in drawer; from 1024px it is docked. Never set a fixed page width.
 * Use flexbox and grid for all layouts. Only use absolute positioning for decorative elements or overlays.
 * All UI text, labels, button text, headings, placeholders, and error messages must be in Bahasa Malaysia. English only for technical acronyms (PTj, KPI, PDF, Excel, FPX, Dashboard).
 * Keep components consistent across all screens. Never introduce a new pattern that doesn't exist elsewhere in the system.
@@ -131,7 +131,7 @@ box-shadow: 0 4px 20px rgba(10, 47, 166, 0.2),
 
 * Width: 240px, fixed
 * Background: liquid glass over `#F8F9FB` base
-* Top: e-Prihatin logo + system name
+* Top: i-Share logo + system name
 * Below logo: PTj name label (e.g., "Pejabat Hal Ehwal Pelajar"), 12px, muted
 * Nav items: 14px, `#0F172A` text, line icon left-aligned
 * Active state: `rgba(10,47,166,0.1)` background pill + 3px left accent bar `#0A2FA6` + text `#0A2FA6`
@@ -146,7 +146,7 @@ box-shadow: 0 4px 20px rgba(10, 47, 166, 0.2),
 * Height: 64px
 * Liquid glass treatment: `rgba(255,255,255,0.75)` + `backdrop-filter: blur(20px)`
 * Bottom border: `rgba(226,232,240,0.6)`
-* Left: e-Prihatin logo + PTj name (admin) or nav links (public)
+* Left: i-Share logo + PTj name (admin) or nav links (public)
 * Right: notification bell + avatar with initials + PTj badge (admin) / Login button (public)
 * Sticky/fixed on scroll
 
